@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1课 + 第2课 WorkBuddy 企业培训PPT · 合并版</title>
+<style>
+
+  :root{
+    --blue:#002FA7;
+    --blue-2:#0a43c8;
+    --mint:#20e3b2;
+    --paper:#fbfbf8;
+    --ink:#111827;
+    --muted:#536070;
+    --line:#d7dce2;
+    --soft:#f0f3f7;
+    --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif}
+  #deck{height:100vh;display:flex;transition:transform .52s cubic-bezier(.2,0,.2,1)}
+  .slide{position:relative;flex:0 0 100vw;width:100vw;height:100vh;background:var(--paper);overflow:hidden}
+  .slide::before{content:"";position:absolute;left:0;top:0;width:7.5vw;height:100%;background:var(--blue)}
+  .content{position:absolute;left:12vw;right:5vw;top:5.4vh;bottom:6.3vh;display:grid;grid-template-rows:auto 1fr auto;gap:3.2vh}
+  .chrome{display:flex;align-items:flex-start;justify-content:space-between;font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:760;color:var(--muted)}
+  .chrome .page{font-family:Menlo,Consolas,monospace;color:var(--ink);letter-spacing:.05em;border:1px solid currentColor;background:rgba(255,255,255,.72);padding:7px 10px;cursor:pointer;line-height:1;transition:background .18s ease,color .18s ease,border-color .18s ease}
+  .chrome .page::after{content:"目录";font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;font-size:12px;font-weight:850;letter-spacing:.08em;margin-left:10px}
+  .chrome .page:hover,.chrome .page.active{background:var(--blue);border-color:var(--blue);color:#fff !important}
+  .rail-mark{position:absolute;left:2vw;top:6vh;color:#fff;font-size:17px;letter-spacing:.22em;text-transform:uppercase;font-weight:760;writing-mode:vertical-rl}
+  .rail-num{position:absolute;left:1.72vw;bottom:6vh;color:#fff;font-size:58px;font-weight:250;line-height:1}
+  .eyebrow{font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:760;margin-bottom:1.6vh}
+  h1,h2,h3,p{margin:0}
+  h1{font-size:min(5.1vw,8.8vh);line-height:1.08;font-weight:760;letter-spacing:0;max-width:13ch}
+  h2{font-size:min(4.1vw,7.1vh);line-height:1.1;font-weight:760;letter-spacing:0;max-width:17ch}
+  h3{font-size:29px;line-height:1.14;font-weight:760}
+  .lead{font-size:27px;line-height:1.42;color:var(--muted);font-weight:560;max-width:42ch}
+  .note{font-size:20px;line-height:1.45;color:var(--muted);font-weight:600}
+  .blue{color:var(--blue)}
+  .mint{color:var(--mint)}
+  .tag-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .tag{border:1px solid currentColor;color:var(--blue);padding:10px 14px;font-size:16px;font-weight:780;letter-spacing:.08em}
+  .arrow{width:38px;height:1px;background:currentColor;color:var(--blue);opacity:.55}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;min-height:0}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3vw;min-height:0}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1vw;min-height:0}
+  .card{background:#fff;border:1px solid var(--line);padding:24px 26px;min-height:155px;display:flex;flex-direction:column;justify-content:space-between}
+  .card.fill{background:var(--soft);border:0}
+  .card.bluefill{background:var(--blue);color:#fff;border:0}
+  .card.mintfill{background:var(--mint);color:#06261e;border:0}
+  .card .num{font-family:Menlo,Consolas,monospace;color:var(--blue);font-size:16px;font-weight:850;letter-spacing:.06em}
+  .card.bluefill .num{color:#fff}
+  .card.mintfill .num{color:#06261e}
+  .card p{font-size:18px;line-height:1.45;color:var(--muted);font-weight:560}
+  .card.bluefill p{color:rgba(255,255,255,.82)}
+  .card.mintfill p{color:rgba(6,38,30,.75)}
+  .split-title{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:3vw;align-items:start}
+  .media-panel{position:relative;background:#fff;border:1px solid var(--line);overflow:hidden;min-height:0;display:flex;flex-direction:column}
+  .media-label{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:850;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+  .media-label span:last-child{color:var(--muted)}
+  .media-panel img{display:block;width:100%;height:100%;object-fit:contain;background:#f5f7fb;min-height:0}
+  .media-panel.zoom-panel{overflow:visible}
+  .media-panel.zoom-panel img{position:relative;z-index:1;transition:transform .24s ease,box-shadow .24s ease;transform-origin:center center;cursor:zoom-in}
+  @media (hover:hover){
+    .prompt-formula-frame:hover,
+    .section-visual:hover,
+    .shot-card:hover,
+    .media-panel.zoom-panel:hover{z-index:90}
+    .prompt-formula-frame:hover img,
+    .section-visual:hover img,
+    .shot-card:hover img{position:absolute;left:50%;top:50%;width:auto;height:auto;max-width:min(82vw,1200px);max-height:72vh;object-fit:contain;transform:translate(-50%,-50%);box-shadow:0 18px 54px rgba(17,24,39,.22);background:#fff}
+    .shot-card:first-child:hover img{left:0;transform:translateY(-50%)}
+    .shot-card:last-child:hover img,
+    .media-panel.zoom-panel:hover img{position:absolute;left:auto;right:0;top:50%;width:auto;height:auto;max-width:min(82vw,1200px);max-height:72vh;object-fit:contain;transform:translateY(-50%);box-shadow:0 18px 54px rgba(17,24,39,.22);background:#fff}
+  }
+  .image-frame{background:#fff;border:1px solid var(--line);overflow:hidden;min-height:0}
+  .image-frame img{display:block;width:100%;height:100%;object-fit:contain;background:#f4f7fb}
+  .prompt-formula-frame{height:26vh;overflow:visible;position:relative;z-index:3}
+  .prompt-formula-frame img{transition:transform .24s ease, box-shadow .24s ease;transform-origin:center top;cursor:zoom-in}
+  .cover::before{width:28vw}
+  .cover .content{left:32vw;right:5vw;top:5.8vh;bottom:6vh}
+  .cover .badge{position:absolute;left:4.8vw;top:19vh;width:17vw;height:29vh;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;font-size:min(7vw,12vh);font-weight:250}
+  .cover-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28vw);gap:3vw;align-items:center;min-height:0}
+  .cover-art{width:100%;aspect-ratio:1.16;border:1px solid rgba(17,24,39,.14);background:#fff;object-fit:contain;box-shadow:0 22px 70px rgba(17,24,39,.13)}
+  .target-list{align-self:end;width:46vw}
+  .check-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;border-top:1px solid var(--line);padding:18px 0;font-size:25px;font-weight:760}
+  .check-box{width:34px;height:34px;border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue);font-family:Menlo,Consolas,monospace;font-size:18px}
+  .section::before{width:100%;background:var(--blue)}
+  .section .content{left:6vw;right:6vw;color:#fff}
+  .section .chrome,.section .eyebrow,.section .lead{color:rgba(255,255,255,.78)}
+  .section .chrome .page{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8);color:#fff !important}
+  .section h2{color:#fff;font-size:min(5.7vw,9.6vh);max-width:16ch}
+  .section .rail-num,.section .rail-mark{display:none}
+  .section-visual{width:min(52vw,86vh);height:42vh;background:#fff;border:1px solid rgba(255,255,255,.45);overflow:visible;justify-self:center;position:relative;z-index:4}
+  .section-visual img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .24s ease, box-shadow .24s ease;transform-origin:center center;cursor:zoom-in}
+  .concept-card{background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:auto auto 1fr auto;gap:1.6vh;padding:24px 28px;min-height:0}
+  .concept-card.bluepanel{background:var(--blue);color:#fff;border:0}
+  .concept-card .num{font-family:Menlo,Consolas,monospace;color:var(--blue);font-size:16px;font-weight:850;letter-spacing:.08em}
+  .concept-card.bluepanel .num{color:#fff}
+  .concept-card p{font-size:18px;line-height:1.42;color:var(--muted);font-weight:600}
+  .concept-card.bluepanel p{color:rgba(255,255,255,.82)}
+  .concept-visual{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:1.5vw;align-items:stretch;min-height:0}
+  .concept-arrow{display:grid;place-items:center;text-align:center;color:var(--blue);font-family:Menlo,Consolas,monospace;font-size:16px;font-weight:850;line-height:1.45}
+  .concept-arrow .shaft{width:100%;height:3px;background:var(--blue);position:relative;margin-bottom:14px}
+  .concept-arrow .shaft::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:22px solid var(--blue);border-top:16px solid transparent;border-bottom:16px solid transparent}
+  .task-window{background:#fff;color:var(--ink);min-height:0;display:grid;grid-template-rows:38px 1fr;border:1px solid rgba(255,255,255,.42)}
+  .task-bar{background:#eef3fb;display:flex;align-items:center;gap:10px;padding-left:18px}
+  .task-bar i{width:10px;height:10px;border-radius:50%;display:block}.task-bar i:nth-child(1){background:#ef4444}.task-bar i:nth-child(2){background:#f59e0b}.task-bar i:nth-child(3){background:#10b981}
+  .task-body{position:relative;padding:22px 26px;overflow:hidden}
+  .task-line{height:14px;background:#dbe4f0;margin-bottom:14px}
+  .task-line.short{width:42%}.task-line.long{width:86%}.task-line.mid{width:68%}
+  .task-accent{width:52%;height:16px;background:var(--mint);margin-top:18px}
+  .task-check{position:absolute;right:48px;top:52px;width:92px;height:92px;background:rgba(0,47,167,.12)}
+  .task-check::after{content:"";position:absolute;left:23px;top:22px;width:46px;height:28px;border-left:9px solid var(--blue);border-bottom:9px solid var(--blue);transform:rotate(-45deg)}
+  .mode-table{display:grid;grid-template-columns:150px 1fr 1fr;gap:0;border-top:1px solid var(--line);font-size:22px;font-weight:700;background:#fff}
+  .mode-table div{border-bottom:1px solid var(--line);padding:16px 14px}
+  .mode-table.result-summary div{padding:12px 14px}
+  .mode-table .h{font-size:16px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:850}
+  .mode-table .m{font-family:Menlo,Consolas,monospace;color:var(--blue)}
+  .big-quote{font-size:min(5.2vw,9vh);line-height:1.08;font-weight:760;max-width:14ch}
+  .formula-corner-img{position:absolute;left:calc(38.2vw - 40px);bottom:10vh;width:46vw;height:27vh;z-index:2}
+  .prompt-compare{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;min-height:0}
+  .prompt-box{background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-height:0}
+  .prompt-head{padding:16px 20px;border-bottom:1px solid var(--line);font-family:Menlo,Consolas,monospace;font-weight:850;color:var(--blue);letter-spacing:.08em}
+  .prompt-body{padding:24px 26px;font-size:27px;line-height:1.45;font-weight:720;display:flex;align-items:center}
+  .prompt-box.good{border-color:var(--blue)}
+  .prompt-box.good .prompt-head{background:var(--blue);color:#fff}
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;height:30vh;padding-top:0}
+  .timeline::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:1px;background:var(--line)}
+  .node{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0 12px}
+  .node::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;background:var(--ink);transform:translate(-50%,-50%);z-index:1}
+  .node.active::before{background:var(--blue)}
+  .node .n{font-family:Menlo,Consolas,monospace;color:var(--blue);font-weight:850;margin-bottom:8px}
+  .node .t{font-size:24px;font-weight:780;line-height:1.18}
+  .node .d{font-size:16px;line-height:1.36;color:var(--muted);font-weight:560;margin-top:8px;max-width:19ch}
+  .node.up{justify-content:flex-start;padding-top:1.2vh}
+  .node.down{justify-content:flex-end;padding-bottom:1.2vh}
+  .node.up .d{margin-bottom:5.8vh}
+  .node.down .n{margin-top:5.8vh}
+  .shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;height:32vh;min-height:0}
+  .shot-card{position:relative;background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:42px minmax(0,1fr) auto;min-height:0;overflow:visible}
+  .shot-card img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:#f4f7fb;transition:transform .24s ease,box-shadow .24s ease;transform-origin:center center;cursor:zoom-in}
+  .shot-note{padding:12px 14px;border-top:1px solid var(--line);font-size:16px;line-height:1.34;color:var(--muted);font-weight:650}
+  .code{background:#0e1422;color:#eaf0ff;padding:26px 30px;font-family:Menlo,Consolas,monospace;font-size:18px;line-height:1.55;white-space:pre-wrap;overflow:hidden;border-left:8px solid var(--blue)}
+  .chat{background:#fff;border:1px solid var(--line);padding:24px 28px;font-size:22px;line-height:1.55;font-weight:650;box-shadow:0 18px 50px rgba(20,37,60,.06)}
+  .result-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.6vw;height:39vh;min-height:0}
+  .result-stack{display:grid;grid-template-rows:minmax(0,.58fr) minmax(0,.42fr);gap:1.2vw;height:52vh;min-height:0}
+  .final-slide .content{top:4.4vh;bottom:11.5vh;gap:1.7vh}
+  .final-slide h1{font-size:min(3.7vw,6.2vh);line-height:1.06;max-width:18ch}
+  .final-slide .card{min-height:118px;padding:18px 24px}
+  .final-slide .card h3{font-size:27px}
+  .final-slide .card p{font-size:17px}
+  #nav{position:fixed;left:50%;bottom:2.1vh;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+  #nav button{width:7px;height:7px;border:0;background:#aab0b9;padding:0}
+  #nav button.active{background:var(--blue);width:22px}
+  #hint{position:fixed;right:2.4vw;bottom:2vh;z-index:10;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#8b94a3;font-weight:700}
+  #toc-panel{position:fixed;right:5vw;top:10.2vh;z-index:90;width:340px;max-height:76vh;overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 18px 46px rgba(17,24,39,.16);display:none}
+  #toc-panel.open{display:block}
+  .toc-item{width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;padding:12px 14px;cursor:pointer}
+  .toc-item:hover,.toc-item.active{background:var(--soft)}
+  .toc-item.active{color:var(--blue)}
+  .toc-no{font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:850;color:var(--blue);line-height:1.35}
+  .toc-name{font-size:15px;line-height:1.35;font-weight:720}
+  @media(max-width:900px){
+    .content{left:11vw;right:4vw;top:4.5vh;bottom:7.4vh;gap:2vh}
+    h1{font-size:min(10vw,8.8vh)}h2{font-size:min(8vw,7vh)}h3{font-size:23px}.lead{font-size:20px}
+    .grid-4,.grid-3,.shot-grid,.grid-2,.split-title,.prompt-compare,.result-layout,.cover-main,.concept-visual{grid-template-columns:1fr}
+    .cover .content{left:11vw}.cover::before{width:7.5vw}.cover .badge{display:none}.cover-art{width:min(72vw,38vh)}
+    .target-list{width:100%}.check-row{font-size:20px;padding:13px 0}
+    .section .content{left:8vw;right:6vw}
+    .mode-table{grid-template-columns:1fr;font-size:18px}.mode-table .h{display:none}
+    .timeline{grid-template-columns:repeat(2,minmax(0,1fr)) !important;height:auto;gap:14px 10px}
+    .timeline::before{display:none}
+    .node{align-items:flex-start;justify-content:flex-start;text-align:left;border-top:1px solid var(--line);padding:12px 8px;min-height:105px}
+    .node::before{position:static;transform:none;margin-bottom:8px}
+    .node.up,.node.down{padding-top:12px;padding-bottom:12px}
+    .node.up .d,.node.down .n{margin-top:0;margin-bottom:0}
+    .shot-grid{height:auto}
+    .shot-card{min-height:240px}
+    .result-layout,.result-stack{height:auto}
+    .prompt-body{font-size:20px}
+    .code{font-size:14px;line-height:1.45}
+    #toc-panel{width:min(78vw,340px)}
+  }
+
+
+/* Lesson 1 scoped styles for merged deck */
+:root{
+    --blue:#002FA7;
+    --blue-2:#0a43c8;
+    --paper:#fbfbf8;
+    --ink:#111827;
+    --muted:#536070;
+    --line:#d7dce2;
+    --soft:#f0f3f7;
+  }
+*{box-sizing:border-box}
+html, body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif}
+#deck{height:100vh;display:flex;transition:transform .52s cubic-bezier(.2,0,.2,1)}
+.slide.lesson-1{position:relative;flex:0 0 100vw;width:100vw;height:100vh;background:var(--paper);overflow:hidden}
+.slide.lesson-1::before{content:"";position:absolute;left:0;top:0;width:7.5vw;height:100%;background:var(--blue)}
+.lesson-1 .content{position:absolute;left:12vw;right:5vw;top:5.8vh;bottom:6vh;display:grid;grid-template-rows:auto 1fr auto;gap:4.2vh}
+.lesson-1 .chrome{display:flex;align-items:flex-start;justify-content:space-between;font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.lesson-1 .chrome .page{font-family:Menlo,Consolas,monospace;color:var(--ink);letter-spacing:.05em;border:1px solid currentColor;background:rgba(255,255,255,.68);padding:7px 10px;cursor:pointer;line-height:1;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.lesson-1 .chrome .page::after{content:"目录";font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif;font-size:12px;font-weight:850;letter-spacing:.08em;margin-left:10px}
+.lesson-1 .chrome .page:hover, .lesson-1 .chrome .page.active{background:var(--blue);border-color:var(--blue);color:#fff !important}
+.lesson-1 .eyebrow{font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1.6vh}
+.lesson-1 h1, .lesson-1 h2, .lesson-1 h3, .lesson-1 p{margin:0}
+.lesson-1 h1{font-size:min(5.4vw,9.4vh);line-height:1.08;font-weight:750;letter-spacing:0;max-width:14ch}
+.lesson-1 h2{font-size:min(4.6vw,8vh);line-height:1.08;font-weight:750;letter-spacing:0;max-width:16ch}
+.lesson-1 h3{font-size:30px;line-height:1.2;font-weight:760}
+.lesson-1 .lead{font-size:28px;line-height:1.42;color:var(--muted);font-weight:550;max-width:42ch}
+.lesson-1 .note{font-size:21px;line-height:1.5;color:var(--muted);font-weight:560}
+.lesson-1 .blue{color:var(--blue)}
+.lesson-1 .rail-mark{position:absolute;left:2vw;top:6vh;color:#fff;font-size:17px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;writing-mode:vertical-rl}
+.lesson-1 .rail-num{position:absolute;left:1.75vw;bottom:6vh;color:#fff;font-size:58px;font-weight:250;line-height:1;font-family:Inter,sans-serif}
+.lesson-1 .bottom-line{height:1px;background:var(--line);width:100%}
+.lesson-1 .accent-line{height:2px;background:var(--blue);width:100%}
+.lesson-1 .tag-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lesson-1 .tag{border:1px solid currentColor;color:var(--blue);padding:10px 14px;font-size:16px;font-weight:750;letter-spacing:.08em}
+.lesson-1 .arrow{width:38px;height:1px;background:currentColor;color:var(--blue);opacity:.55}
+.lesson-1 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.lesson-1 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}
+.lesson-1 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw}
+.lesson-1 .grid-6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1.2vw}
+.lesson-1 .card{background:#fff;border:1px solid var(--line);padding:26px 28px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.lesson-1 .card.fill{background:var(--soft);border:0}
+.lesson-1 .card.bluefill{background:var(--blue);color:#fff;border:0}
+.lesson-1 .card .num{font-family:Menlo,Consolas,monospace;color:var(--blue);font-size:17px;font-weight:800}
+.lesson-1 .card.bluefill .num{color:#fff}
+.lesson-1 .card p{font-size:19px;line-height:1.48;color:var(--muted);font-weight:560}
+.lesson-1 .card.bluefill p{color:rgba(255,255,255,.82)}
+.lesson-1 .pill{font-family:Menlo,Consolas,monospace;font-size:16px;font-weight:800;color:var(--blue)}
+.lesson-1 .table{display:grid;border-top:1px solid var(--line);font-size:21px;font-weight:600}
+.lesson-1 .row{display:grid;grid-template-columns:1.1fr 2fr;gap:2vw;border-bottom:1px solid var(--line);padding:17px 0;align-items:start}
+.lesson-1 .row .l{font-weight:780}
+.lesson-1 .row .r{color:var(--muted);line-height:1.45}
+.lesson-1 .check-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;border-top:1px solid var(--line);padding:22px 0;font-size:28px;font-weight:760}
+.lesson-1 .check-box{width:34px;height:34px;border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue);font-family:Menlo,Consolas,monospace;font-size:20px}
+.lesson-1 .mini{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.lesson-1 .quote{font-size:min(5vw,8.8vh);line-height:1.08;font-weight:760;max-width:15ch}
+.lesson-1 .code{background:#0e1422;color:#eaf0ff;padding:28px 32px;font-family:Menlo,Consolas,monospace;font-size:17px;line-height:1.55;white-space:pre-wrap;overflow:hidden;border-left:8px solid var(--blue)}
+.lesson-1 .chat{background:#fff;border:1px solid var(--line);padding:26px 30px;font-size:22px;line-height:1.55;font-weight:650;box-shadow:0 18px 50px rgba(20,37,60,.06)}
+.lesson-1 .timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:center;padding-top:14vh}
+.lesson-1 .timeline::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:1px;background:var(--line)}
+.lesson-1 .node{position:relative;text-align:center;padding:0 12px}
+.lesson-1 .node::before{content:"";position:absolute;left:50%;top:calc(50% - 4px);width:10px;height:10px;background:var(--ink);transform:translateX(-50%)}
+.lesson-1 .node.active::before{background:var(--blue)}
+.lesson-1 .node .n{font-family:Menlo,Consolas,monospace;color:var(--blue);font-weight:800;margin-bottom:8px}
+.lesson-1 .node .t{font-size:25px;font-weight:780}
+.lesson-1 .node .d{font-size:17px;line-height:1.38;color:var(--muted);font-weight:560;margin-top:8px}
+.lesson-1 .node.up{transform:translateY(-80px)}
+.lesson-1 .node.down{transform:translateY(80px)}
+.lesson-1 .split-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4vw;align-items:start}
+.lesson-1 .mode-table{display:grid;grid-template-columns:140px 1fr;gap:0;border-top:1px solid var(--line);font-size:24px;font-weight:700}
+.lesson-1 .mode-table div{border-bottom:1px solid var(--line);padding:18px 0}
+.lesson-1 .mode-table .m{font-family:Menlo,Consolas,monospace;color:var(--blue)}
+.lesson-1.flow-slide .timeline{padding-top:9vh}
+.lesson-1.flow-slide .node.up{transform:translateY(-58px)}
+.lesson-1.flow-slide .node.down{transform:translateY(58px)}
+.lesson-1.flow-slide .install-flow{height:30vh;padding-top:0;align-items:stretch}
+.lesson-1.flow-slide .install-flow::before{top:50%}
+.lesson-1.flow-slide .install-flow .node{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0 18px;transform:none}
+.lesson-1.flow-slide .install-flow .node::before{top:50%;z-index:1}
+.lesson-1.flow-slide .install-flow .node.up{justify-content:flex-start;padding-top:1vh}
+.lesson-1.flow-slide .install-flow .node.down{justify-content:flex-end;padding-bottom:1vh}
+.lesson-1.flow-slide .install-flow .node.up::before, .lesson-1.flow-slide .install-flow .node.down::before{transform:translate(-50%,-50%)}
+.lesson-1.flow-slide .install-flow .node.up .d{margin-bottom:5.2vh}
+.lesson-1.flow-slide .install-flow .node.down .n{margin-top:5.2vh}
+.lesson-1.flow-slide .install-flow .node.down .n, .lesson-1.flow-slide .install-flow .node.down .t, .lesson-1.flow-slide .install-flow .node.down .d{transform:translateY(16px)}
+.lesson-1.flow-slide .install-flow .node .t{font-size:24px;line-height:1.18}
+.lesson-1.flow-slide .install-flow .node .d{max-width:19ch;font-size:16px;line-height:1.42}
+.lesson-1.flow-slide .install-note{align-self:start;margin-top:-1vh}
+.lesson-1.flow-slide .visual-flow{height:43vh}
+.lesson-1.flow-slide .visual-flow .node{padding:0 12px}
+.lesson-1.flow-slide .visual-flow .node.up{padding-top:0}
+.lesson-1.flow-slide .visual-flow .node.down{padding-bottom:0}
+.lesson-1.flow-slide .visual-flow .node.up .d{margin-bottom:3.5vh}
+.lesson-1.flow-slide .visual-flow .node.down .n{margin-top:1.2vh}
+.lesson-1 .flow-shot{position:relative;z-index:2;width:100%;height:11.2vh;margin-bottom:1vh;border:1px solid var(--line);background:#f4f7fb;display:block;object-fit:contain;cursor:zoom-in;transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease}
+.lesson-1 .flow-shot:hover{z-index:40;transform:scale(4.5);border-color:var(--blue);box-shadow:0 18px 46px rgba(17,24,39,.2);background:#fff}
+.lesson-1 .visual-flow .node:nth-child(1) .flow-shot{transform-origin:left center}
+.lesson-1 .visual-flow .node:nth-child(4) .flow-shot{transform-origin:right center}
+.lesson-1 .visual-flow .node:nth-child(1) .flow-shot:hover{transform:scale(4.1)}
+.lesson-1 .visual-flow .node:nth-child(4) .flow-shot:hover{transform:scale(4.1)}
+.lesson-1 .node.down .flow-shot{margin-bottom:.9vh}
+.lesson-1 .flow-shot.tall{height:12.2vh}
+.lesson-1.method-slide .setup-flow{height:30vh;padding-top:0;align-items:stretch}
+.lesson-1.method-slide .setup-flow::before{top:50%}
+.lesson-1.method-slide .setup-flow .node{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0 12px;transform:none}
+.lesson-1.method-slide .setup-flow .node::before{top:50%;z-index:1;transform:translate(-50%,-50%)}
+.lesson-1.method-slide .setup-flow .node.up{justify-content:flex-start;padding-top:2vh}
+.lesson-1.method-slide .setup-flow .node.down{justify-content:flex-end;padding-bottom:2vh}
+.lesson-1.method-slide .setup-flow .node.up .t{margin-bottom:6.2vh}
+.lesson-1.method-slide .setup-flow .node.down .n{margin-top:6.2vh}
+.lesson-1.method-slide .setup-flow .node.down .n, .lesson-1.method-slide .setup-flow .node.down .t{transform:translateY(14px)}
+.lesson-1.method-slide .setup-flow .node .t{font-size:23px;line-height:1.18}
+.lesson-1.method-slide .setup-note{align-self:start;margin-top:-1vh}
+.lesson-1.demo-slide .demo-flow{height:24vh;padding-top:0;align-items:stretch}
+.lesson-1.demo-slide .demo-flow::before{top:50%}
+.lesson-1.demo-slide .demo-flow .node{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0 10px;transform:none}
+.lesson-1.demo-slide .demo-flow .node::before{top:50%;z-index:1;transform:translate(-50%,-50%)}
+.lesson-1.demo-slide .demo-flow .node.up{justify-content:flex-start;padding-top:1.8vh}
+.lesson-1.demo-slide .demo-flow .node.down{justify-content:flex-end;padding-bottom:1.8vh}
+.lesson-1.demo-slide .demo-flow .node.up .t{margin-bottom:5vh}
+.lesson-1.demo-slide .demo-flow .node.down .n{margin-top:5vh}
+.lesson-1.demo-slide .demo-flow .node .t{font-size:23px;line-height:1.18}
+.lesson-1.demo-slide .demo-chat{align-self:start}
+.lesson-1.recap-slide .recap-flow{height:31vh;padding-top:0;align-items:stretch}
+.lesson-1.recap-slide .recap-flow::before{top:50%}
+.lesson-1.recap-slide .recap-flow .node{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0 14px;transform:none}
+.lesson-1.recap-slide .recap-flow .node::before{top:50%;z-index:1;transform:translate(-50%,-50%)}
+.lesson-1.recap-slide .recap-flow .node.up{justify-content:flex-start;padding-top:1.3vh}
+.lesson-1.recap-slide .recap-flow .node.down{justify-content:flex-end;padding-bottom:1.3vh}
+.lesson-1.recap-slide .recap-flow .node.up .d{margin-bottom:5.8vh}
+.lesson-1.recap-slide .recap-flow .node.down .n{margin-top:5.8vh}
+.lesson-1.recap-slide .recap-flow .node .t{font-size:23px;line-height:1.18}
+.lesson-1.recap-slide .recap-flow .node .d{max-width:18ch;font-size:16px;line-height:1.4}
+.lesson-1.recap-slide .recap-note{align-self:start;margin-top:-1vh}
+.lesson-1.prompt-slide .content{gap:2.2vh}
+.lesson-1.prompt-slide .code{font-size:15.5px;line-height:1.45;padding:22px 30px}
+.lesson-1.final-slide .content{top:4.2vh;bottom:11.5vh;gap:1.5vh}
+.lesson-1.final-slide h1{font-size:min(3.45vw,5.8vh);line-height:1.04;max-width:18ch}
+.lesson-1.final-slide .lead{font-size:22px;line-height:1.35}
+.lesson-1.final-slide .next-lead{margin-top:1.8vh}
+.lesson-1.final-slide .card{min-height:112px;padding:18px 28px}
+.lesson-1.final-slide .card h3{font-size:28px}
+.lesson-1.final-slide .card p{font-size:18px;line-height:1.36}
+.lesson-1.final-slide .mode-table{font-size:19px;line-height:1.3}
+.lesson-1.final-slide .mode-table div{padding:8px 0}
+.lesson-1.cover::before{width:28vw}
+.lesson-1.cover .content{left:32vw;right:5vw;top:5.8vh;bottom:6vh}
+.lesson-1.cover h1{font-size:min(5.2vw,9vh);max-width:13ch}
+.lesson-1.cover .badge{position:absolute;left:4.8vw;top:19vh;width:17vw;height:29vh;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;font-size:min(7vw,12vh);font-weight:250}
+.lesson-1.cover .target-list{width:46vw;align-self:end}
+.lesson-1.cover .target-list .check-row{font-size:24px;padding:16px 0}
+.lesson-1.cover-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3vw;align-items:center;min-height:0}
+.lesson-1.cover-art{width:min(26vw,39vh);aspect-ratio:1;object-fit:cover;border:1px solid rgba(17,24,39,.14);box-shadow:0 22px 70px rgba(17,24,39,.14);justify-self:end}
+.lesson-1.cover.final-slide .content{top:4.2vh;bottom:11.5vh;gap:1.5vh}
+.lesson-1.cover.final-slide h1{font-size:min(3.45vw,5.8vh);line-height:1.04;max-width:18ch}
+.lesson-1.cover.final-slide .badge{top:17vh;height:26vh}
+.lesson-1.section::before{width:100%;background:var(--blue)}
+.lesson-1.section .content{left:6vw;right:6vw;color:#fff}
+.lesson-1.section .chrome, .lesson-1.section .eyebrow, .lesson-1.section .lead{color:rgba(255,255,255,.78)}
+.lesson-1.section .chrome .page{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8);color:#fff !important}
+.lesson-1.section h2{color:#fff;font-size:min(6vw,10vh)}
+.lesson-1.section .rail-num, .lesson-1.section .rail-mark{display:none}
+.lesson-1 .poll-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1vw}
+.lesson-1 .poll{background:#fff;border:1px solid var(--line);padding:24px;min-height:135px;display:flex;flex-direction:column;justify-content:space-between}
+.lesson-1 .poll .letter{font-family:Menlo,Consolas,monospace;color:var(--blue);font-size:18px;font-weight:850}
+.lesson-1 .poll .text{font-size:27px;font-weight:760}
+.lesson-1 .poll-slide .content{gap:2.6vh}
+.lesson-1 .poll-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,34vw);gap:3vw;align-items:start}
+.lesson-1 .poll-hero h2{font-size:min(4.1vw,6.8vh);max-width:17ch}
+.lesson-1 .poll-visual{justify-self:end;width:min(34vw,52vh);aspect-ratio:1.25;background:#fff;border:1px solid var(--line);overflow:hidden}
+.lesson-1 .poll-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.lesson-1 .poll-slide .poll-grid{gap:.9vw}
+.lesson-1 .poll-slide .poll{min-height:112px;padding:18px 20px}
+.lesson-1 .poll-slide .poll .text{font-size:24px}
+.lesson-1 .target-slide .content{gap:2.4vh}
+.lesson-1 .target-slide .split-title{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:2.6vw}
+.lesson-1 .target-slide .lead{font-size:25px;line-height:1.38}
+.lesson-1 .target-slide .card{min-height:138px;padding:20px 24px}
+.lesson-1 .target-slide .card h3{font-size:27px;line-height:1.12}
+.lesson-1 .target-slide .card p{font-size:17px;line-height:1.42}
+.lesson-1 .target-layout{display:grid;grid-template-rows:auto minmax(0,1fr);gap:2.6vh;min-height:0}
+.lesson-1 .lesson-media{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:1.4vw;min-height:0}
+.lesson-1 .media-stack{display:grid;grid-template-rows:minmax(0,.88fr) minmax(0,1.12fr);gap:1.4vw;min-height:0}
+.lesson-1 .media-panel{position:relative;background:#fff;border:1px solid var(--line);overflow:hidden;min-height:0;display:flex;flex-direction:column}
+.lesson-1 .media-label{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:850;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+.lesson-1 .media-label span:last-child{color:var(--muted)}
+.lesson-1 .video-frame{position:relative;flex:1;min-height:0;background:#080b12}
+.lesson-1 .video-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.lesson-1 .video-frame video.auto-loop{pointer-events:none}
+.lesson-1 .download-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;min-height:0}
+.lesson-1 .personality-shot{display:block;width:100%;height:100%;object-fit:contain;background:#080d12;min-height:0}
+.lesson-1 .concept-slide .content{grid-template-rows:auto auto minmax(0,1fr) auto;gap:2.4vh}
+.lesson-1 .concept-slide h2{font-size:min(4.1vw,6.8vh);max-width:22ch}
+.lesson-1 .concept-visual{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:1.5vw;align-items:stretch;min-height:0}
+.lesson-1 .concept-card{background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:auto auto 1fr auto;gap:1.8vh;padding:24px 28px;min-height:0}
+.lesson-1 .concept-card.bluepanel{background:var(--blue);color:#fff;border:0}
+.lesson-1 .concept-card .num{font-family:Menlo,Consolas,monospace;color:var(--blue);font-size:16px;font-weight:850;letter-spacing:.08em}
+.lesson-1 .concept-card.bluepanel .num{color:#fff}
+.lesson-1 .concept-card h3{font-size:31px;line-height:1.1}
+.lesson-1 .concept-card p{font-size:18px;line-height:1.42;color:var(--muted);font-weight:600}
+.lesson-1 .concept-card.bluepanel p{color:rgba(255,255,255,.82)}
+.lesson-1 .chat-prompt{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--soft);border:1px solid var(--line);padding:16px 18px;min-height:78px}
+.lesson-1 .prompt-dot{width:48px;height:48px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:850;border-radius:50%}
+.lesson-1 .prompt-text strong{display:block;font-size:21px;line-height:1.2}
+.lesson-1 .prompt-text span{display:block;margin-top:5px;font-family:Menlo,Consolas,monospace;color:#7a8494;font-size:14px;font-weight:800}
+.lesson-1 .ai-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-content:end}
+.lesson-1 .ai-badge{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;min-width:0}
+.lesson-1 .ai-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:850}
+.lesson-1 .ai-icon.doubao{background:#1f2937}
+.lesson-1 .ai-icon.deepseek{background:#0f766e}
+.lesson-1 .ai-icon.kimi{background:#5b21b6}
+.lesson-1 .ai-icon.gpt{background:#111827}
+.lesson-1 .ai-name{font-size:21px;font-weight:760;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson-1 .concept-arrow{display:grid;place-items:center;text-align:center;color:var(--blue);font-family:Menlo,Consolas,monospace;font-size:17px;font-weight:850;line-height:1.5}
+.lesson-1 .concept-arrow .shaft{width:100%;height:3px;background:var(--blue);position:relative;margin-bottom:14px}
+.lesson-1 .concept-arrow .shaft::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:22px solid var(--blue);border-top:16px solid transparent;border-bottom:16px solid transparent}
+.lesson-1 .task-window{background:#fff;color:var(--ink);min-height:0;display:grid;grid-template-rows:38px 1fr;border:1px solid rgba(255,255,255,.42)}
+.lesson-1 .task-bar{background:#eef3fb;display:flex;align-items:center;gap:10px;padding-left:18px}
+.lesson-1 .task-bar i{width:10px;height:10px;border-radius:50%;display:block}
+.lesson-1 .task-bar i:nth-child(1){background:#ef4444}
+.lesson-1 .task-bar i:nth-child(2){background:#f59e0b}
+.lesson-1 .task-bar i:nth-child(3){background:#10b981}
+.lesson-1 .task-body{position:relative;padding:22px 26px;overflow:hidden}
+.lesson-1 .task-line{height:14px;background:#dbe4f0;margin-bottom:14px}
+.lesson-1 .task-line.short{width:42%}
+.lesson-1 .task-line.long{width:86%}
+.lesson-1 .task-line.mid{width:68%}
+.lesson-1 .task-accent{width:52%;height:16px;background:#20e3b2;margin-top:18px}
+.lesson-1 .task-check{position:absolute;right:48px;top:52px;width:92px;height:92px;background:rgba(0,47,167,.12)}
+.lesson-1 .task-check::after{content:"";position:absolute;left:23px;top:22px;width:46px;height:28px;border-left:9px solid var(--blue);border-bottom:9px solid var(--blue);transform:rotate(-45deg)}
+.lesson-1 .delivery-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lesson-1 .delivery-steps span{border:1px solid rgba(255,255,255,.36);background:rgba(255,255,255,.12);padding:10px 6px;text-align:center;font-family:Menlo,Consolas,monospace;font-size:14px;font-weight:850}
+.lesson-1 .concept-note{border:1px solid var(--line);background:#fff;padding:16px 24px;font-size:25px;font-weight:720;color:var(--muted)}
+.lesson-1 .concept-note strong{color:var(--blue);font-weight:850}
+.lesson-1 .audience-slide .content{gap:2vh}
+.lesson-1 .audience-slide .split-title{grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:3vw}
+.lesson-1 .audience-slide h2{font-size:min(4vw,6.5vh);max-width:16ch}
+.lesson-1 .audience-slide .lead{font-size:23px;line-height:1.36;max-width:29ch}
+.lesson-1 .audience-slide .grid-6{gap:.8vw}
+.lesson-1 .audience-slide .card{min-height:94px;padding:14px 16px}
+.lesson-1 .audience-slide .card h3{font-size:22px;line-height:1.12}
+.lesson-1 .audience-slide .card p{font-size:14.5px;line-height:1.32}
+.lesson-1 .audience-slide .card .num{font-size:13px}
+.lesson-1 .audience-body{display:grid;grid-template-rows:auto minmax(0,1fr);gap:2vh;min-height:0}
+.lesson-1 .audience-media{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:3vw;min-height:0}
+.lesson-1 .audience-photo, .lesson-1 .scene-card{position:relative;border:1px solid var(--line);background:#fff;overflow:hidden;min-height:0;margin:0}
+.lesson-1 .audience-photo img, .lesson-1 .scene-card img{display:block;width:100%;height:100%}
+.lesson-1 .audience-photo img{object-fit:cover}
+.lesson-1 .audience-photo img{object-position:50% 50%}
+.lesson-1 .scene-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1.18fr);gap:.9vw;min-height:0}
+.lesson-1 .scene-card img{object-fit:contain;background:#eef3f7}
+.lesson-1 .scene-card.data{grid-column:1 / -1}
+.lesson-1 .scene-card.docs img, .lesson-1 .scene-card.mail img, .lesson-1 .scene-card.data img{object-position:50% 50%}
+.lesson-1 .photo-label{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:rgba(8,13,18,.78);color:#fff;font-size:15px;font-weight:750}
+.lesson-1 .photo-label span:last-child{font-family:Menlo,Consolas,monospace;font-size:12px;color:rgba(255,255,255,.72)}
+.lesson-1 .audience-slide .note{font-size:19px;line-height:1.35}
+.lesson-1 .precheck-slide .content{grid-template-rows:auto auto minmax(0,1fr) auto;gap:2.4vh}
+.lesson-1 .precheck-slide h2{font-size:min(4.1vw,6.8vh);max-width:18ch}
+.lesson-1 .precheck-body{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:2vw;min-height:0;align-items:stretch}
+.lesson-1 .precheck-cards{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.1vw;min-height:0}
+.lesson-1 .precheck-slide .card{min-height:0;padding:18px 22px}
+.lesson-1 .precheck-slide .card h3{font-size:25px;line-height:1.12}
+.lesson-1 .precheck-slide .card p{font-size:16.5px;line-height:1.36}
+.lesson-1 .precheck-download{margin:0;min-height:0;background:#fff;border:1px solid var(--line);display:grid;grid-template-rows:42px minmax(0,1fr) 48px;overflow:hidden}
+.lesson-1 .precheck-download .media-label{height:42px}
+.lesson-1 .precheck-download img{display:block;width:100%;height:100%;object-fit:contain;background:#f4f7fb}
+.lesson-1 .download-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;border-top:1px solid var(--line);font-size:16px;font-weight:760;color:var(--muted)}
+.lesson-1 .download-caption strong{color:var(--blue)}
+.lesson-1 .acceptance-slide .split-title{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch;min-height:0}
+.lesson-1 .acceptance-copy{display:grid;grid-template-rows:auto minmax(0,1fr);gap:2.4vh;min-height:0}
+.lesson-1 .acceptance-shot{align-self:start;margin:1vh 0 0;width:min(35vw,56vh);height:26vh;background:#fff;border:1px solid var(--line);overflow:visible;position:relative;z-index:2}
+.lesson-1 .acceptance-shot img{display:block;width:100%;height:100%;object-fit:contain;background:#f4f7fb;cursor:zoom-in;transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;transform-origin:left center}
+.lesson-1 .acceptance-shot img:hover{position:relative;z-index:40;transform:scale(2.65);box-shadow:0 18px 46px rgba(17,24,39,.2);background:#fff}
+#nav{position:fixed;left:50%;bottom:2.1vh;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+#nav button{width:7px;height:7px;border:0;background:#aab0b9;padding:0}
+#nav button.active{background:var(--blue);width:22px}
+#hint{position:fixed;right:2.4vw;bottom:2vh;z-index:10;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#8b94a3;font-weight:700}
+#toc-panel{position:fixed;right:5vw;top:10.2vh;z-index:90;width:340px;max-height:76vh;overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 18px 46px rgba(17,24,39,.16);display:none;font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans SC",sans-serif}
+#toc-panel.open{display:block}
+.lesson-1 .toc-item{width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;padding:12px 14px;cursor:pointer}
+.lesson-1 .toc-item:hover, .lesson-1 .toc-item.active{background:var(--soft)}
+.lesson-1 .toc-item.active{color:var(--blue)}
+.lesson-1 .toc-no{font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:850;color:var(--blue);line-height:1.35}
+.lesson-1 .toc-name{font-size:15px;line-height:1.35;font-weight:720}
+@media(max-width:900px){
+.lesson-1 .content{left:11vw;right:4vw}
+.lesson-1 h1{font-size:9vw}
+.lesson-1 .lead{font-size:22px}
+.lesson-1 .grid-4, .lesson-1 .grid-3, .lesson-1 .grid-6, .lesson-1 .poll-grid{grid-template-columns:1fr 1fr}
+.lesson-1 .poll-hero{grid-template-columns:1fr}
+.lesson-1 .poll-visual{justify-self:start;width:min(80vw,34vh)}
+.lesson-1.flow-slide .install-flow{grid-template-columns:repeat(2,minmax(0,1fr)) !important;height:auto;gap:16px 10px;align-items:start}
+.lesson-1.flow-slide .install-flow::before{display:none}
+.lesson-1.flow-slide .install-flow .node{align-items:flex-start;justify-content:flex-start;text-align:left;border-top:1px solid var(--line);padding:12px 8px;min-height:120px}
+.lesson-1.flow-slide .install-flow .node::before{position:static;transform:none;margin-bottom:8px}
+.lesson-1.flow-slide .install-flow .node.up, .lesson-1.flow-slide .install-flow .node.down{padding-top:12px;padding-bottom:12px}
+.lesson-1.flow-slide .install-flow .node.up .d, .lesson-1.flow-slide .install-flow .node.down .n{margin-top:0;margin-bottom:0}
+.lesson-1.flow-slide .install-flow .node.down .n, .lesson-1.flow-slide .install-flow .node.down .t, .lesson-1.flow-slide .install-flow .node.down .d{transform:none}
+.lesson-1.flow-slide .install-flow .node .t{font-size:20px}
+.lesson-1.flow-slide .install-flow .node .d{max-width:none;font-size:14px}
+.lesson-1.flow-slide .install-note{margin-top:0;font-size:18px}
+.lesson-1.flow-slide .visual-flow{height:auto}
+.lesson-1 .flow-shot, .lesson-1 .flow-shot.tall{width:min(260px,100%);height:110px;margin-bottom:10px}
+.lesson-1.method-slide .setup-flow{grid-template-columns:repeat(2,minmax(0,1fr)) !important;height:auto;gap:16px 10px;align-items:start}
+.lesson-1.method-slide .setup-flow::before{display:none}
+.lesson-1.method-slide .setup-flow .node{align-items:flex-start;justify-content:flex-start;text-align:left;border-top:1px solid var(--line);padding:12px 8px;min-height:104px}
+.lesson-1.method-slide .setup-flow .node::before{position:static;transform:none;margin-bottom:8px}
+.lesson-1.method-slide .setup-flow .node.up, .lesson-1.method-slide .setup-flow .node.down{padding-top:12px;padding-bottom:12px}
+.lesson-1.method-slide .setup-flow .node.up .t, .lesson-1.method-slide .setup-flow .node.down .n{margin-top:0;margin-bottom:0}
+.lesson-1.method-slide .setup-flow .node.down .n, .lesson-1.method-slide .setup-flow .node.down .t{transform:none}
+.lesson-1.method-slide .setup-flow .node .t{font-size:20px}
+.lesson-1.method-slide .setup-note{margin-top:0;font-size:18px}
+.lesson-1.demo-slide .demo-flow{grid-template-columns:repeat(2,minmax(0,1fr)) !important;height:auto;gap:16px 10px;align-items:start}
+.lesson-1.demo-slide .demo-flow::before{display:none}
+.lesson-1.demo-slide .demo-flow .node{align-items:flex-start;justify-content:flex-start;text-align:left;border-top:1px solid var(--line);padding:12px 8px;min-height:96px}
+.lesson-1.demo-slide .demo-flow .node::before{position:static;transform:none;margin-bottom:8px}
+.lesson-1.demo-slide .demo-flow .node.up, .lesson-1.demo-slide .demo-flow .node.down{padding-top:12px;padding-bottom:12px}
+.lesson-1.demo-slide .demo-flow .node.up .t, .lesson-1.demo-slide .demo-flow .node.down .n{margin-top:0;margin-bottom:0}
+.lesson-1.demo-slide .demo-flow .node .t{font-size:20px}
+.lesson-1.demo-slide .demo-chat{font-size:18px;line-height:1.5;padding:20px 22px}
+.lesson-1.recap-slide .recap-flow{grid-template-columns:repeat(2,minmax(0,1fr)) !important;height:auto;gap:16px 10px;align-items:start}
+.lesson-1.recap-slide .recap-flow::before{display:none}
+.lesson-1.recap-slide .recap-flow .node{align-items:flex-start;justify-content:flex-start;text-align:left;border-top:1px solid var(--line);padding:12px 8px;min-height:122px}
+.lesson-1.recap-slide .recap-flow .node::before{position:static;transform:none;margin-bottom:8px}
+.lesson-1.recap-slide .recap-flow .node.up, .lesson-1.recap-slide .recap-flow .node.down{padding-top:12px;padding-bottom:12px}
+.lesson-1.recap-slide .recap-flow .node.up .d, .lesson-1.recap-slide .recap-flow .node.down .n{margin-top:0;margin-bottom:0}
+.lesson-1.recap-slide .recap-flow .node .t{font-size:20px}
+.lesson-1.recap-slide .recap-flow .node .d{max-width:none;font-size:14px}
+.lesson-1.recap-slide .recap-note{margin-top:0;font-size:18px}
+.lesson-1.cover-main{grid-template-columns:1fr;gap:2vh}
+.lesson-1.cover-art{width:min(60vw,28vh);justify-self:start}
+.lesson-1.cover .target-list{width:100%}
+.lesson-1 .target-slide .split-title{grid-template-columns:1fr;gap:2vh}
+.lesson-1 .lesson-media{grid-template-columns:1fr;gap:12px}
+.lesson-1 .media-stack{grid-template-rows:repeat(2,minmax(180px,1fr));gap:12px}
+.lesson-1 .media-panel{min-height:180px}
+.lesson-1 .media-label{height:36px;font-size:11px}
+.lesson-1 .concept-slide .content{grid-template-rows:auto auto auto auto;gap:1.8vh}
+.lesson-1 .concept-visual{grid-template-columns:1fr;gap:12px}
+.lesson-1 .concept-arrow{display:none}
+.lesson-1 .concept-card{min-height:260px}
+.lesson-1 .concept-note{font-size:18px}
+.lesson-1 .audience-slide .split-title, .lesson-1 .audience-media{grid-template-columns:1fr}
+.lesson-1 .scene-strip{grid-template-columns:1fr}
+.lesson-1 .precheck-body{grid-template-columns:1fr}
+.lesson-1 .precheck-cards{grid-template-rows:none;grid-template-columns:1fr}
+.lesson-1 .precheck-download{min-height:260px}
+.lesson-1 .acceptance-slide .split-title{grid-template-columns:1fr}
+.lesson-1 .acceptance-shot{width:100%;height:220px}
+#toc-panel{width:min(78vw,340px)}
+
+	  
+}
+
+
+</style>
+</head>
+<body>
+<div id="deck">
+<section class="slide cover lesson-1">
+    <div class="badge">01</div>
+    <div class="content">
+      <div class="chrome"><span>WORKBUDDY · ONLINE DELIVERY</span><span class="page">1 / 39</span></div>
+      <div class="cover-main">
+        <div>
+        <div class="eyebrow">LESSON ONE · 30 MIN LIVE CLASS</div>
+        <h1>WorkBuddy 新手入门：安装、登录与人格定制</h1>
+        <p class="lead" style="margin-top:3vh">从 0 开始，把 WorkBuddy 变成你的专属办公助理。</p>
+        </div>
+        <img class="cover-art" src="images/l1-workbuddy-team.png" alt="WorkBuddy 办公助理角色插画">
+      </div>
+      <div class="target-list">
+        <div class="check-row"><span>安装成功</span><span></span><span class="blue">01</span></div>
+        <div class="check-row"><span>登录成功</span><span></span><span class="blue">02</span></div>
+        <div class="check-row"><span>人格生效</span><span></span><span class="blue">03</span></div>
+      </div>
+    </div>
+  </section>
+
+<section class="slide target-slide lesson-1">
+	    <span class="rail-mark">AGENDA</span><span class="rail-num">2</span>
+	    <div class="content">
+	      <div class="chrome"><span>LESSON MAP · FIRST THINGS FIRST</span><span class="page">2 / 39</span></div>
+	      <div class="target-layout">
+	        <div class="split-title">
+	          <div>
+	            <div class="eyebrow">TODAY'S TARGET</div>
+	            <h2>今天完成 3 件事</h2>
+	            <p class="lead" style="margin-top:2.4vh">第一节课先建立基础，后面课程再进入任务实操。</p>
+	          </div>
+	          <div class="grid-3">
+	            <article class="card fill"><span class="num">01</span><h3>认识 WorkBuddy</h3><p>理解它解决的是办公任务执行问题。</p></article>
+	            <article class="card fill"><span class="num">02</span><h3>安装登录</h3><p>完成下载、安装、微信扫码登录和检查更新。</p></article>
+	            <article class="card bluefill"><span class="num">03</span><h3>人格定制</h3><p>用对话完成设置，并新开对话测试是否生效。</p></article>
+	          </div>
+	        </div>
+	        <div class="lesson-media">
+	          <div class="media-panel">
+	            <div class="media-label"><span>WINDOWS DOWNLOAD</span><span>官网入口</span></div>
+	            <img class="download-shot" src="images/l1-001-Windows-系统安装指南-一-下载.png" alt="Windows 下载 WorkBuddy 的官网入口截图">
+	          </div>
+	          <div class="media-stack">
+	            <div class="media-panel">
+	              <div class="media-label"><span>OFFICIAL VIDEO</span><span>AUTO LOOP</span></div>
+	              <div class="video-frame">
+	                <video class="auto-loop" autoplay muted loop preload="auto" playsinline>
+	                  <source src="https://download.codebuddy.cn/web/website/cdb3bf02704472e7bcfedfaa232d3abe31d858ce/assets/join-DWfA-TKf.mp4" type="video/mp4">
+	                </video>
+	              </div>
+	            </div>
+	            <div class="media-panel">
+	              <div class="media-label"><span>PERSONALITY</span><span>懂你所需</span></div>
+	              <img class="personality-shot" src="images/l1-workbuddy-personality-custom.png" alt="WorkBuddy 专属定制人格示意图">
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+	      <div class="tag-row"><span class="tag">不是学全功能</span><span class="arrow"></span><span class="tag">先跑起来</span></div>
+	    </div>
+  </section>
+
+<section class="slide concept-slide lesson-1">
+	    <span class="rail-mark">CONCEPT</span><span class="rail-num">3</span>
+	    <div class="content">
+	      <div class="chrome"><span>FROM CHAT TO AGENT</span><span class="page">3 / 39</span></div>
+	      <div>
+	        <div class="eyebrow">WHY WORKBUDDY</div>
+	        <h2>回答问题 vs 完成任务</h2>
+	      </div>
+	      <div class="concept-visual">
+	        <article class="concept-card">
+	          <span class="num">A · CHAT AI</span>
+	          <h3>回答问题</h3>
+	          <p>常见形态是对话框：你输入，它回复。适合解释、总结、写草稿。</p>
+	          <div class="chat-prompt">
+	            <div class="prompt-dot">?</div>
+	            <div class="prompt-text"><strong>帮我解释一下这个概念</strong><span>Prompt in · Answer out</span></div>
+	          </div>
+	          <div class="ai-badges">
+	            <div class="ai-badge"><span class="ai-icon doubao">豆</span><span class="ai-name">豆包</span></div>
+	            <div class="ai-badge"><span class="ai-icon deepseek">DS</span><span class="ai-name">DeepSeek</span></div>
+	            <div class="ai-badge"><span class="ai-icon kimi">K</span><span class="ai-name">Kimi</span></div>
+	            <div class="ai-badge"><span class="ai-icon gpt">GPT</span><span class="ai-name">ChatGPT</span></div>
+	          </div>
+	        </article>
+	        <div class="concept-arrow">
+	          <div>
+	            <div class="shaft"></div>
+	            <div>FROM ANSWER<br>TO RESULT</div>
+	          </div>
+	        </div>
+	        <article class="concept-card bluepanel">
+	          <span class="num">B · WORKBUDDY</span>
+	          <h3>完成任务</h3>
+	          <p>理解目标、规划步骤、执行操作，交付可以验收的结果。</p>
+	          <div class="task-window">
+	            <div class="task-bar"><i></i><i></i><i></i></div>
+	            <div class="task-body">
+	              <div class="task-line short"></div>
+	              <div class="task-line long"></div>
+	              <div class="task-line mid"></div>
+	              <div class="task-accent"></div>
+	              <div class="task-check"></div>
+	            </div>
+	          </div>
+	          <div class="delivery-steps"><span>READ</span><span>PLAN</span><span>DO</span><span>DELIVER</span></div>
+	        </article>
+	      </div>
+	      <div class="concept-note">一句话记住：普通聊天 AI 解决 <strong>“回答问题”</strong>，WorkBuddy 解决 <strong>“把事情做完”</strong>。</div>
+	    </div>
+	  </section>
+
+<section class="slide audience-slide lesson-1">
+	    <span class="rail-mark">AUDIENCE</span><span class="rail-num">4</span>
+	    <div class="content">
+	      <div class="chrome"><span>OFFICE ROLES · PRACTICAL SCENES</span><span class="page">4 / 39</span></div>
+	      <div class="audience-body">
+	        <div class="split-title">
+	          <div>
+	            <div class="eyebrow">WHO IS IT FOR</div>
+	            <h2>WorkBuddy 主要服务谁？</h2>
+	            <p class="lead" style="margin-top:2.2vh">面向办公职能角色，重点不是写代码，而是完成日常办公任务。</p>
+	          </div>
+	          <div class="grid-6">
+	            <article class="card fill"><span class="num">ROLE</span><h3>HR</h3><p>招聘 JD、面试反馈、候选人整理</p></article>
+	            <article class="card fill"><span class="num">ROLE</span><h3>行政</h3><p>通知、制度、会议安排</p></article>
+	            <article class="card fill"><span class="num">ROLE</span><h3>财务</h3><p>表格、报销、数据整理</p></article>
+	            <article class="card fill"><span class="num">ROLE</span><h3>销售</h3><p>客户邮件、资料归档</p></article>
+	            <article class="card fill"><span class="num">ROLE</span><h3>运营</h3><p>活动方案、周报、复盘</p></article>
+	            <article class="card bluefill"><span class="num">ROLE</span><h3>产品 / 项目</h3><p>需求文档、竞品资料、汇报材料</p></article>
+	          </div>
+	        </div>
+	        <div class="audience-media">
+	          <figure class="audience-photo">
+	            <img src="images/l1-slide-04-busy-office.png" alt="办公任务堆积的工作场景">
+	            <figcaption class="photo-label"><span>痛点：资料多、消息多、时间不够</span><span>BEFORE</span></figcaption>
+	          </figure>
+	          <div class="scene-strip">
+	            <figure class="scene-card docs">
+	              <img src="images/l1-slide-04-scene-docs.png" alt="文档和资料处理场景">
+	              <figcaption class="photo-label"><span>文档资料</span><span>DOCS</span></figcaption>
+	            </figure>
+	            <figure class="scene-card mail">
+	              <img src="images/l1-slide-04-scene-mail.png" alt="邮件沟通处理场景">
+	              <figcaption class="photo-label"><span>邮件沟通</span><span>MAIL</span></figcaption>
+	            </figure>
+	            <figure class="scene-card data">
+	              <img src="images/l1-slide-04-scene-data.png" alt="数据报表分析场景">
+	              <figcaption class="photo-label"><span>数据报表</span><span>DATA</span></figcaption>
+	            </figure>
+	          </div>
+	        </div>
+	      </div>
+	      <div class="note">适合需要处理大量文档、资料、表格和沟通任务的职场人。</div>
+	    </div>
+  </section>
+
+<section class="slide poll-slide lesson-1">
+	    <span class="rail-mark">INTERACTION</span><span class="rail-num">5</span>
+	    <div class="content">
+	      <div class="chrome"><span>LIVE POLL · COMMENT AREA</span><span class="page">5 / 39</span></div>
+	      <div class="poll-hero">
+	        <div>
+	          <div class="eyebrow">QUESTION FOR STUDENTS</div>
+	          <h2>你最想让 WorkBuddy 帮你解决什么？</h2>
+	        </div>
+	        <figure class="poll-visual">
+	          <img src="images/l1-slide-05-pain-points.png" alt="说出你的痛点">
+	        </figure>
+	      </div>
+	      <div class="poll-grid">
+        <div class="poll"><span class="letter">A</span><span class="text">写文档</span></div>
+        <div class="poll"><span class="letter">B</span><span class="text">做表格</span></div>
+        <div class="poll"><span class="letter">C</span><span class="text">做 PPT</span></div>
+        <div class="poll"><span class="letter">D</span><span class="text">整理资料</span></div>
+        <div class="poll"><span class="letter">E</span><span class="text">会议纪要</span></div>
+        <div class="poll"><span class="letter">F</span><span class="text">日报 / 周报</span></div>
+        <div class="poll"><span class="letter">G</span><span class="text">编辑邮件</span></div>
+        <div class="poll"><span class="letter">H</span><span class="text">数据分析</span></div>
+      </div>
+      <div class="tag-row"><span class="tag">评论区回复一个选项</span><span class="arrow"></span><span class="tag">先选最高频场景</span></div>
+    </div>
+  </section>
+
+<section class="slide section lesson-1">
+    <div class="content">
+      <div class="chrome"><span>ACT 01 · INSTALLATION</span><span class="page" style="color:#fff">6 / 39</span></div>
+      <div>
+        <div class="eyebrow">INSTALL GOAL</div>
+        <h2>今天先把 WorkBuddy 跑起来</h2>
+        <p class="lead" style="margin-top:3vh">安装部分只需要完成 4 件事：下载、安装、登录、更新。</p>
+      </div>
+      <div class="tag-row" style="color:#fff"><span class="tag">下载</span><span class="arrow"></span><span class="tag">安装</span><span class="arrow"></span><span class="tag">登录</span><span class="arrow"></span><span class="tag">更新</span></div>
+    </div>
+  </section>
+
+<section class="slide precheck-slide lesson-1">
+    <span class="rail-mark">PRECHECK</span><span class="rail-num">7</span>
+    <div class="content">
+      <div class="chrome"><span>BEFORE INSTALLATION</span><span class="page">7 / 39</span></div>
+      <div>
+        <div class="eyebrow">3 CHECKS</div>
+        <h2>安装前先确认这 3 件事</h2>
+      </div>
+      <div class="precheck-body">
+        <div class="precheck-cards">
+          <article class="card fill"><span class="num">01</span><h3>系统版本</h3><p>Windows 建议 10 及以上；Mac 建议 macOS 12 Monterey 及以上。</p></article>
+          <article class="card fill"><span class="num">02</span><h3>下载版本</h3><p>Windows 选 Windows；Mac M 系列选 ARM64，Intel 芯片选 X64。</p></article>
+          <article class="card bluefill"><span class="num">03</span><h3>下载来源</h3><p>请从 WorkBuddy 官网下载，不使用不明链接或转发安装包。</p></article>
+        </div>
+        <figure class="precheck-download">
+          <div class="media-label"><span>OFFICIAL DOWNLOAD</span><span>WINDOWS</span></div>
+          <img src="images/l1-001-Windows-系统安装指南-一-下载.png" alt="WorkBuddy 官网 Windows 下载入口">
+          <figcaption class="download-caption"><span><strong>官网入口</strong> + Windows 版本</span><span>先确认，再安装</span></figcaption>
+        </figure>
+      </div>
+      <div class="note">安装前最重要：系统符合要求，版本不要下错。</div>
+    </div>
+  </section>
+
+<section class="slide flow-slide lesson-1">
+    <span class="rail-mark">FLOW</span><span class="rail-num">8</span>
+    <div class="content">
+      <div class="chrome"><span>INSTALLATION FLOW · WINDOWS / MAC</span><span class="page">8 / 39</span></div>
+      <div>
+        <div class="eyebrow">ONE MAIN PATH</div>
+        <h2>安装登录统一流程</h2>
+      </div>
+      <div class="timeline install-flow visual-flow" style="grid-template-columns:repeat(4,1fr)">
+        <div class="node up"><img class="flow-shot" src="images/l1-001-Windows-系统安装指南-一-下载.png" alt="WorkBuddy Windows 下载入口"><div class="n">01</div><div class="t">下载对应版本</div><div class="d">先确认系统和芯片</div></div>
+        <div class="node down"><img class="flow-shot" src="images/l1-003-Windows-系统安装指南-二-安装.png" alt="WorkBuddy Windows 安装许可协议"><div class="n">02</div><div class="t">安装客户端</div><div class="d">Windows 默认路径；Mac 拖入 Applications</div></div>
+        <div class="node up active"><img class="flow-shot tall" src="images/l1-010-Windows-系统安装指南-三-登录.png" alt="WorkBuddy 微信登录界面"><div class="n">03</div><div class="t">微信扫码登录</div><div class="d">确认授权并进入主界面</div></div>
+        <div class="node down"><img class="flow-shot" src="images/l1-012-Windows-系统安装指南-四-版本更新.png" alt="WorkBuddy 检查版本更新"><div class="n">04</div><div class="t">检查版本更新</div><div class="d">确保后续课程使用同一版本</div></div>
+      </div>
+      <div class="note install-note">下载 → 安装 → 登录 → 更新，完成这 4 步就合格。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-1">
+    <span class="rail-mark">SUPPORT</span><span class="rail-num">9</span>
+    <div class="content">
+      <div class="chrome"><span>INSTALLATION FAQ</span><span class="page">9 / 39</span></div>
+      <div>
+        <div class="eyebrow">WHEN SOMETHING GOES WRONG</div>
+        <h2>安装时遇到问题怎么办？</h2>
+      </div>
+      <div class="table">
+        <div class="row"><div class="l">安装包打不开</div><div class="r">先检查系统版本是否符合要求。</div></div>
+        <div class="row"><div class="l">下载后打不开</div><div class="r">Mac 用户重点检查芯片版本是否选对。</div></div>
+        <div class="row"><div class="l">杀毒软件拦截</div><div class="r">确认安装包来自官网，再允许安装。</div></div>
+        <div class="row"><div class="l">扫码登录没反应</div><div class="r">检查微信授权，或重启客户端。</div></div>
+        <div class="row"><div class="l">安装后找不到软件</div><div class="r">Windows 看桌面 / 开始菜单，Mac 用 Spotlight 搜索。</div></div>
+      </div>
+      <div class="note">个别问题先截图，课后统一处理，不影响大家继续上课。</div>
+    </div>
+  </section>
+
+<section class="slide acceptance-slide lesson-1">
+    <span class="rail-mark">ACCEPTANCE</span><span class="rail-num">10</span>
+    <div class="content">
+      <div class="chrome"><span>INSTALLATION ACCEPTANCE</span><span class="page">10 / 39</span></div>
+      <div class="split-title">
+        <div class="acceptance-copy">
+          <div>
+            <div class="eyebrow">PASS CRITERIA</div>
+            <h2>怎样算安装成功？</h2>
+            <p class="lead" style="margin-top:3vh">看到主界面 + 完成更新 = 安装部分合格。</p>
+          </div>
+          <figure class="acceptance-shot">
+            <img src="images/l1-025-新建任务栏(本地-AI-工作台)-先看整体入口.png" alt="WorkBuddy 主界面整体入口">
+          </figure>
+        </div>
+        <div>
+          <div class="check-row"><span class="check-box">✓</span><span>WorkBuddy 能正常打开</span><span class="blue">01</span></div>
+          <div class="check-row"><span class="check-box">✓</span><span>已完成微信扫码登录</span><span class="blue">02</span></div>
+          <div class="check-row"><span class="check-box">✓</span><span>能进入 WorkBuddy 主界面</span><span class="blue">03</span></div>
+          <div class="check-row"><span class="check-box">✓</span><span>已检查版本更新</span><span class="blue">04</span></div>
+        </div>
+      </div>
+      <div class="note">完成这 4 点，安装部分就算合格。</div>
+    </div>
+  </section>
+
+<section class="slide section lesson-1">
+    <div class="content">
+      <div class="chrome"><span>ACT 02 · PERSONALITY SETUP</span><span class="page" style="color:#fff">11 / 39</span></div>
+      <div>
+        <div class="eyebrow">WHY CUSTOMIZE</div>
+        <h2>为什么要给 WorkBuddy 做人格定制？</h2>
+        <p class="lead" style="margin-top:3vh">把默认 AI，调成更符合你习惯的办公助理。</p>
+      </div>
+      <div class="tag-row" style="color:#fff"><span class="tag">名字</span><span class="arrow"></span><span class="tag">身份</span><span class="arrow"></span><span class="tag">回复风格</span><span class="arrow"></span><span class="tag">安全规则</span></div>
+    </div>
+  </section>
+
+<section class="slide method-slide lesson-1">
+    <span class="rail-mark">METHOD</span><span class="rail-num">12</span>
+    <div class="content">
+      <div class="chrome"><span>CHAT-BASED SETUP</span><span class="page">12 / 39</span></div>
+      <div>
+        <div class="eyebrow">NO FILE EDITING</div>
+        <h2>本节课用对话完成人格定制</h2>
+      </div>
+      <div class="timeline setup-flow" style="grid-template-columns:repeat(6,1fr)">
+        <div class="node up"><div class="n">01</div><div class="t">新建对话</div></div>
+        <div class="node down"><div class="n">02</div><div class="t">复制提示词</div></div>
+        <div class="node up"><div class="n">03</div><div class="t">修改信息</div></div>
+        <div class="node down active"><div class="n">04</div><div class="t">发送确认</div></div>
+        <div class="node up"><div class="n">05</div><div class="t">等待理解</div></div>
+        <div class="node down"><div class="n">06</div><div class="t">新开测试</div></div>
+      </div>
+      <div class="note setup-note">本节课不手动修改 SOUL.md，只用对话完成设置。</div>
+    </div>
+  </section>
+
+<section class="slide prompt-slide lesson-1">
+    <span class="rail-mark">PROMPT</span><span class="rail-num">13</span>
+    <div class="content">
+      <div class="chrome"><span>STANDARD PROMPT · COPY AND MODIFY</span><span class="page">13 / 39</span></div>
+      <div class="split-title" style="grid-template-columns:1.45fr .75fr;gap:3vw">
+        <div>
+          <div class="eyebrow">COPY THIS</div>
+          <h2 style="font-size:min(3.2vw,5.6vh)">复制这段提示词，发送给 WorkBuddy</h2>
+        </div>
+        <p class="lead">先用标准版完成一次设置，后续再按自己的习惯调整。</p>
+      </div>
+      <div class="grid-2" style="grid-template-columns:1.45fr .75fr">
+        <pre class="code">请你帮我完成人格定制，并把以下内容设置为你以后的默认工作方式。
+
+你的名字叫：小助理。
+你的身份是：一名高效、可靠、懂办公场景的 AI 助理。
+
+你以后需要遵守以下规则：
+1. 默认使用中文回复。
+2. 回复要简洁、清晰、可执行。
+3. 遇到复杂任务时，先给我一个简短计划，再开始执行。
+4. 输出方案时，优先使用表格、步骤清单和结论总结。
+5. 删除、覆盖、批量修改文件前必须提醒我确认。
+
+请你先确认已经理解以上设定，然后用 3 条说明：以后你会如何配合我工作。</pre>
+        <div style="display:grid;gap:1.2vw">
+          <article class="card fill"><span class="num">01</span><h3>复制提示词</h3><p>不用从头写，先跑通一次。</p></article>
+          <article class="card fill"><span class="num">02</span><h3>修改关键信息</h3><p>名字、身份、回复风格、常用任务。</p></article>
+          <article class="card bluefill"><span class="num">03</span><h3>发送给 WorkBuddy</h3><p>等待它确认已经理解设定。</p></article>
+        </div>
+      </div>
+      <div class="note">先复制，再修改，最后发送。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-1">
+    <span class="rail-mark">EDITABLE</span><span class="rail-num">14</span>
+    <div class="content">
+      <div class="chrome"><span>MAKE IT YOURS</span><span class="page">14 / 39</span></div>
+      <div>
+        <div class="eyebrow">4 THINGS TO CHANGE</div>
+        <h2>发送前，你可以改这 4 个地方</h2>
+      </div>
+      <div class="grid-4">
+        <article class="card fill"><span class="num">01</span><h3>名字</h3><p>小助理、小文、表格侠、运营搭子、数据助手</p></article>
+        <article class="card fill"><span class="num">02</span><h3>身份</h3><p>办公助理、运营助理、销售助理、项目助理</p></article>
+        <article class="card fill"><span class="num">03</span><h3>回复风格</h3><p>简洁、专业、亲切、严谨、直接、先给结论</p></article>
+        <article class="card bluefill"><span class="num">04</span><h3>常用任务</h3><p>文档、表格、PPT、会议纪要、日报周报、数据分析</p></article>
+      </div>
+      <div class="note">不用改很多，先改名字、身份、风格、常用任务就够了。</div>
+    </div>
+  </section>
+
+<section class="slide demo-slide lesson-1">
+    <span class="rail-mark">DEMO</span><span class="rail-num">15</span>
+    <div class="content">
+      <div class="chrome"><span>LIVE DEMO · 3 MINUTES</span><span class="page">15 / 39</span></div>
+      <div>
+        <div class="eyebrow">FOLLOW ALONG</div>
+        <h2>现场跟着做：3 分钟完成人格定制</h2>
+      </div>
+      <div class="timeline demo-flow" style="grid-template-columns:repeat(7,1fr)">
+        <div class="node up"><div class="n">01</div><div class="t">打开</div></div>
+        <div class="node down"><div class="n">02</div><div class="t">新建</div></div>
+        <div class="node up"><div class="n">03</div><div class="t">粘贴</div></div>
+        <div class="node down"><div class="n">04</div><div class="t">修改</div></div>
+        <div class="node up"><div class="n">05</div><div class="t">发送</div></div>
+        <div class="node down active"><div class="n">06</div><div class="t">确认</div></div>
+        <div class="node up"><div class="n">07</div><div class="t">测试</div></div>
+      </div>
+      <div class="chat demo-chat">WorkBuddy 回复：我已理解你的设定。以后我会以你的办公助理身份，按简洁、清晰、可执行的方式配合你工作。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-1">
+    <span class="rail-mark">TEST</span><span class="rail-num">16</span>
+    <div class="content">
+      <div class="chrome"><span>VERIFY PERSONALITY</span><span class="page">16 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">NEW CONVERSATION REQUIRED</div>
+          <h2>新开对话，测试人格是否生效</h2>
+          <div class="chat" style="margin-top:4vh">你是谁？以后你会怎么配合我工作？请用 3 条回答。</div>
+        </div>
+        <div>
+          <div class="check-row"><span class="check-box">1</span><span>是否使用了你设置的名字</span><span></span></div>
+          <div class="check-row"><span class="check-box">2</span><span>是否体现了你设置的身份</span><span></span></div>
+          <div class="check-row"><span class="check-box">3</span><span>回复风格是否符合要求</span><span></span></div>
+          <div class="check-row"><span class="check-box">4</span><span>是否提到先计划再执行</span><span></span></div>
+          <div class="check-row"><span class="check-box">5</span><span>是否围绕办公任务展开</span><span></span></div>
+        </div>
+      </div>
+      <div class="note">人格定制完成后，一定要新开对话测试。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-1">
+    <span class="rail-mark">STANDARD</span><span class="rail-num">17</span>
+    <div class="content">
+      <div class="chrome"><span>ACCEPTANCE STANDARD</span><span class="page">17 / 39</span></div>
+      <div>
+        <div class="eyebrow">PASS OR RETRY</div>
+        <h2>怎样算人格定制成功？</h2>
+      </div>
+      <div class="table">
+        <div class="row"><div class="l">名字</div><div class="r">回复中出现你设置的名字。</div></div>
+        <div class="row"><div class="l">身份</div><div class="r">能说明自己是办公助理、运营助理、数据助理等。</div></div>
+        <div class="row"><div class="l">风格</div><div class="r">回复方式符合你设置的风格。</div></div>
+        <div class="row"><div class="l">规则</div><div class="r">能体现先计划再执行、表格输出、安全确认等。</div></div>
+        <div class="row"><div class="l">场景</div><div class="r">能围绕文档、表格、PPT、资料整理等办公任务展开。</div></div>
+      </div>
+      <div class="note">不是回复“我知道了”就结束，要看新对话里是否真的按规则回复。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-1">
+    <span class="rail-mark">TROUBLE</span><span class="rail-num">18</span>
+    <div class="content">
+      <div class="chrome"><span>PERSONALITY FAQ</span><span class="page">18 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">CLEARER PROMPTS WORK BETTER</div>
+          <h2>人格定制没生效怎么办？</h2>
+          <p class="lead" style="margin-top:3vh">大多数时候不是设置失败，而是提示词写得不够清楚。</p>
+        </div>
+        <div class="table">
+          <div class="row"><div class="l">没叫出名字</div><div class="r">写清楚“你的名字叫……”</div></div>
+          <div class="row"><div class="l">风格不明显</div><div class="r">改成“先给结论，再给步骤”。</div></div>
+          <div class="row"><div class="l">回答太长</div><div class="r">增加“每次回答控制在 5 条以内”。</div></div>
+          <div class="row"><div class="l">没有提醒确认</div><div class="r">明确删除、覆盖、批量修改前必须确认。</div></div>
+        </div>
+      </div>
+      <div class="chat">弱表达：希望你专业一点。<br>强表达：你是一名专业、严谨的办公助理。默认先给结论，再给步骤。</div>
+    </div>
+  </section>
+
+<section class="slide recap-slide lesson-1">
+    <span class="rail-mark">RECAP</span><span class="rail-num">19</span>
+    <div class="content">
+      <div class="chrome"><span>LESSON ROUTE · WHAT YOU FINISHED</span><span class="page">19 / 39</span></div>
+      <div>
+        <div class="eyebrow">TODAY'S ROUTE</div>
+        <h2>本节课你完成了什么？</h2>
+      </div>
+      <div class="timeline recap-flow">
+        <div class="node up"><div class="n">01</div><div class="t">认识 WorkBuddy</div><div class="d">解决办公任务执行问题</div></div>
+        <div class="node down"><div class="n">02</div><div class="t">确认适用场景</div><div class="d">面向职场办公人员</div></div>
+        <div class="node up"><div class="n">03</div><div class="t">安装登录</div><div class="d">打开软件并进入主界面</div></div>
+        <div class="node down active"><div class="n">04</div><div class="t">人格定制</div><div class="d">设置名字、身份、风格</div></div>
+        <div class="node up"><div class="n">05</div><div class="t">测试生效</div><div class="d">新开对话验证规则</div></div>
+      </div>
+      <div class="note recap-note">第一节课的目标不是学全功能，而是先跑起来。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-1">
+    <span class="rail-mark">HOMEWORK</span><span class="rail-num">20</span>
+    <div class="content">
+      <div class="chrome"><span>AFTER CLASS SUBMISSION</span><span class="page">20 / 39</span></div>
+      <div>
+        <div class="eyebrow">SUBMIT 3 SCREENSHOTS</div>
+        <h2>课后提交 3 张截图</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card fill"><span class="num">截图 1</span><h3>安装登录截图</h3><p>能看到 WorkBuddy 已成功打开，并且已经登录。</p></article>
+        <article class="card fill"><span class="num">截图 2</span><h3>人格定制对话截图</h3><p>能看到你发送了人格定制提示词，且 WorkBuddy 已确认理解。</p></article>
+        <article class="card bluefill"><span class="num">截图 3</span><h3>人格生效测试截图</h3><p>能看到你新开对话测试，并且回复符合设定。</p></article>
+      </div>
+      <div class="chat">测试提示词：你是谁？以后你会怎么配合我工作？请用 3 条回答。</div>
+    </div>
+  </section>
+
+<section class="slide cover final-slide lesson-1">
+    <div class="badge">02</div>
+    <div class="content">
+      <div class="chrome"><span>NEXT LESSON · TASK BAR</span><span class="page">21 / 39</span></div>
+      <div>
+        <div class="eyebrow">COMING NEXT</div>
+        <h1>第 2 课预告：认识任务栏，完成第一个 AI 对话</h1>
+        <p class="lead next-lead">从“安装好 WorkBuddy”进入“真正开始派任务”。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card fill"><span class="num">第 1 课已完成</span><h3>准备阶段</h3><p>安装登录、检查更新、人格定制、测试生效。</p></article>
+        <article class="card bluefill"><span class="num">第 2 课要开始</span><h3>任务实操阶段</h3><p>认识任务栏、了解工作模式、完成第一个 AI 对话。</p></article>
+      </div>
+      <div class="mode-table">
+        <div class="m">Ask</div><div>问一问，只读安全，适合分析和理解。</div>
+        <div class="m">Plan</div><div>想一想，先审再做，适合需要规划的任务。</div>
+        <div class="m">Craft</div><div>做一做，直接干活，适合生成文件和产物。</div>
+      </div>
+    </div>
+  </section>
+
+<section class="slide cover lesson-2">
+    <div class="badge">02</div>
+    <div class="content">
+      <div class="chrome"><span>WORKBUDDY · ONLINE DELIVERY</span><span class="page">22 / 39</span></div>
+      <div class="cover-main">
+        <div>
+          <div class="eyebrow">LESSON TWO · 30 MIN LIVE CLASS</div>
+          <h1>认识任务栏：完成第一次 AI 对话</h1>
+          <p class="lead" style="margin-top:3vh">从“装好了”进入“会派任务”，让 WorkBuddy 第一次帮你完成真实工作。</p>
+        </div>
+        <img class="cover-art" src="images/l2-01-taskbar-overview.png" alt="WorkBuddy 任务栏主界面">
+      </div>
+      <div class="target-list">
+        <div class="check-row"><span>认识界面</span><span></span><span class="blue">01</span></div>
+        <div class="check-row"><span>学会模式</span><span></span><span class="blue">02</span></div>
+        <div class="check-row"><span>完成任务</span><span></span><span class="blue">03</span></div>
+      </div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">AGENDA</span><span class="rail-num">23</span>
+    <div class="content">
+      <div class="chrome"><span>LESSON MAP · FROM OPEN TO TASK</span><span class="page">23 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">TODAY'S TARGET</div>
+          <h2>今天完成 3 件事</h2>
+          <p class="lead" style="margin-top:2.4vh">只抓新手最需要的路径：从哪里输入、选什么模式、怎样看到结果。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card fill"><span class="num">01</span><h3>认识任务栏</h3><p>找到输入区域、任务列表和模式切换。</p></article>
+          <article class="card fill"><span class="num">02</span><h3>理解三种模式</h3><p>Ask 分析、Plan 规划、Craft 执行。</p></article>
+          <article class="card bluefill"><span class="num">03</span><h3>完成第一次任务</h3><p>用 Ask 看问题，用 Craft 生成文档。</p></article>
+        </div>
+      </div>
+      <div class="timeline" style="grid-template-columns:repeat(3,1fr)">
+        <div class="node up"><div class="n">00-08</div><div class="t">认识界面</div><div class="d">确认从哪里开始派任务</div></div>
+        <div class="node down active"><div class="n">08-16</div><div class="t">学会模式</div><div class="d">用正确方式让 AI 工作</div></div>
+        <div class="node up"><div class="n">16-30</div><div class="t">完成任务</div><div class="d">分析文件并生成产物</div></div>
+      </div>
+      <div class="tag-row"><span class="tag">先看懂</span><span class="arrow"></span><span class="tag">再动手</span><span class="arrow"></span><span class="tag">最后交付</span></div>
+    </div>
+  </section>
+
+<section class="slide section lesson-2">
+    <div class="content">
+      <div class="chrome"><span>OPENING · LAST LESSON CHECK</span><span class="page" style="color:#fff">24 / 39</span></div>
+      <div>
+        <div class="eyebrow">3 MIN REVIEW</div>
+        <h2>上一节课装好了，今天开始真正使用</h2>
+        <p class="lead" style="margin-top:3vh">今天不讲所有按钮，只完成一个目标：第一次让 WorkBuddy 帮你做一件事。</p>
+      </div>
+      <div class="tag-row" style="color:#fff"><span class="tag">安装完成</span><span class="arrow"></span><span class="tag">人格设置</span><span class="arrow"></span><span class="tag">开始派任务</span></div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">CONCEPT</span><span class="rail-num">25</span>
+    <div class="content">
+      <div class="chrome"><span>FROM CHAT TO WORKFLOW</span><span class="page">25 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">WHY TASK BAR</div>
+          <h2>从聊天 AI，到任务助手</h2>
+          <p class="lead" style="margin-top:2.4vh">传统聊天解决“怎么回答”，WorkBuddy 更关注“怎么完成”。</p>
+        </div>
+        <figure class="image-frame" style="height:44vh">
+          <img src="images/l2-06-chat-vs-task.png" alt="回答问题和完成任务的对比图">
+        </figure>
+      </div>
+      <div class="mode-table">
+        <div class="h">类型</div><div class="h">工作方式</div><div class="h">结果</div>
+        <div class="m">Chat AI</div><div>你问，它回答。</div><div>得到一段回复。</div>
+        <div class="m">WorkBuddy</div><div>提出目标，分析，执行。</div><div>得到可验收结果。</div>
+      </div>
+      <div class="note">一句话记住：不是只问 AI，而是把任务交给 AI。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">INTERFACE</span><span class="rail-num">26</span>
+    <div class="content">
+      <div class="chrome"><span>TASK BAR · FIRST VIEW</span><span class="page">26 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">3 IMPORTANT AREAS</div>
+          <h2>先认识三个最重要的位置</h2>
+          <div style="margin-top:3vh">
+            <div class="check-row"><span class="check-box">1</span><span>输入区域：描述任务</span><span></span></div>
+            <div class="check-row"><span class="check-box">2</span><span>任务列表：管理历史任务</span><span></span></div>
+            <div class="check-row"><span class="check-box">3</span><span>工作模式：选择 AI 工作方式</span><span></span></div>
+          </div>
+        </div>
+        <figure class="image-frame" style="height:57vh">
+          <img src="images/l2-05-taskbar-annotated.png" alt="WorkBuddy 任务栏整体界面">
+        </figure>
+      </div>
+      <div class="note">新手不用记住所有按钮，先记住：从输入框开始，从模式切换决定工作方式。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">INPUT</span><span class="rail-num">27</span>
+    <div class="content">
+      <div class="chrome"><span>PROMPT · TASK DESCRIPTION</span><span class="page">27 / 39</span></div>
+      <div>
+        <div class="eyebrow">DON'T JUST ASK</div>
+        <h2>AI 任务从一句话开始</h2>
+      </div>
+      <div class="image-frame prompt-formula-frame">
+        <img src="images/l2-07-prompt-formula.png" alt="清晰表达任务公式">
+      </div>
+      <div class="prompt-compare">
+        <div class="prompt-box">
+          <div class="prompt-head">WEAK PROMPT</div>
+          <div class="prompt-body">帮我写东西。</div>
+        </div>
+        <div class="prompt-box good">
+          <div class="prompt-head">BETTER PROMPT</div>
+          <div class="prompt-body">帮我写一份客户周报，包含本周成果、问题和下周计划。</div>
+        </div>
+      </div>
+      <div class="note">表达目标，比单纯提问更重要。越清楚，结果越可用。</div>
+    </div>
+  </section>
+
+<section class="slide section lesson-2">
+    <div class="content">
+      <div class="chrome"><span>ACT 01 · WORK MODES</span><span class="page" style="color:#fff">28 / 39</span></div>
+      <div>
+        <div class="eyebrow">ASK · PLAN · CRAFT</div>
+        <h2>三种工作模式，决定 AI 怎么帮你</h2>
+        <p class="lead" style="margin-top:3vh">新手最容易混淆的不是功能，而是什么时候该让 AI 分析、规划或执行。</p>
+      </div>
+      <figure class="section-visual">
+        <img src="images/l2-07-trust-ladder.jpg" alt="Ask Plan Craft 信任梯度设计">
+      </figure>
+      <div class="tag-row" style="color:#fff"><span class="tag">Ask 分析</span><span class="arrow"></span><span class="tag">Plan 规划</span><span class="arrow"></span><span class="tag">Craft 执行</span></div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">MODES</span><span class="rail-num">29</span>
+    <div class="content">
+      <div class="chrome"><span>MODE OVERVIEW · ONE TABLE</span><span class="page">29 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">MODE SWITCH</div>
+          <h2>模式切换就在输入框上方</h2>
+          <p class="lead" style="margin-top:2.4vh">同一个任务，模式不同，AI 的行为也不同。</p>
+        </div>
+        <figure class="image-frame" style="height:42vh">
+          <img src="images/29-mode-switch-replace.png" alt="WorkBuddy 模式菜单入口示意">
+        </figure>
+      </div>
+      <div class="mode-table">
+        <div class="h">模式</div><div class="h">理解</div><div class="h">适用场景</div>
+        <div class="m">Ask</div><div>先分析，只读安全。</div><div>看资料、找问题、给建议。</div>
+        <div class="m">Plan</div><div>先规划，再决定。</div><div>方案、计划、复杂流程。</div>
+        <div class="m">Craft</div><div>直接执行，生成结果。</div><div>Word、Excel、PPT、报告。</div>
+      </div>
+      <div class="note">核心教学句：新手先用 Ask，信任任务后再切 Craft。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">ASK</span><span class="rail-num">30</span>
+    <div class="content">
+      <div class="chrome"><span>MODE 01 · READ ONLY</span><span class="page">30 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">ASK MODE</div>
+          <h2>Ask：先问清楚</h2>
+          <p class="lead" style="margin-top:2.4vh">适合分析资料、总结内容、找问题、给建议。</p>
+          <div class="chat" style="margin-top:3vh">特点：只读分析，不直接修改文件。</div>
+        </div>
+        <figure class="image-frame" style="height:52vh">
+          <img src="images/30-ask-mode-replace.png" alt="Ask 仅问答模式开关示意">
+        </figure>
+      </div>
+      <div class="tag-row"><span class="tag">安全</span><span class="arrow"></span><span class="tag">分析</span><span class="arrow"></span><span class="tag">不改文件</span></div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">PLAN</span><span class="rail-num">31</span>
+    <div class="content">
+      <div class="chrome"><span>MODE 02 · PLAN BEFORE DOING</span><span class="page">31 / 39</span></div>
+      <div class="split-title">
+        <figure class="image-frame" style="height:52vh">
+          <img src="images/31-plan-mode-replace.png" alt="Plan 计划模式开关示意">
+        </figure>
+        <div>
+          <div class="eyebrow">PLAN MODE</div>
+          <h2>Plan：先规划，再执行</h2>
+          <p class="lead" style="margin-top:2.4vh">适合项目计划、活动方案、工作流程这种需要先想清楚的任务。</p>
+          <div class="chat" style="margin-top:3vh">特点：先告诉你准备怎么做，再由你决定是否继续。</div>
+        </div>
+      </div>
+      <div class="tag-row"><span class="tag">复杂任务</span><span class="arrow"></span><span class="tag">先看方案</span><span class="arrow"></span><span class="tag">再确认</span></div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">CRAFT</span><span class="rail-num">32</span>
+    <div class="content">
+      <div class="chrome"><span>MODE 03 · DIRECT OUTPUT</span><span class="page">32 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">CRAFT MODE</div>
+          <h2>Craft：直接帮你完成</h2>
+          <p class="lead" style="margin-top:2.4vh">适合写 Word、做表格、生成 PPT 和输出报告。</p>
+          <div class="chat" style="margin-top:3vh">特点：从想法变成实际文件或可交付结果。</div>
+        </div>
+        <figure class="image-frame" style="height:52vh">
+          <img src="images/32-craft-mode-replace.png" alt="Craft 默认权限模式示意">
+        </figure>
+      </div>
+      <div class="tag-row"><span class="tag">生成文件</span><span class="arrow"></span><span class="tag">直接执行</span><span class="arrow"></span><span class="tag">查看产物</span></div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">FORMULA</span><span class="rail-num">33</span>
+    <div class="content">
+      <div class="chrome"><span>BEGINNER FORMULA · WHEN TO USE WHAT</span><span class="page">33 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">ONE SENTENCE</div>
+          <h2>不知道怎么选？记住这句话</h2>
+          <p class="big-quote" style="margin-top:3vh">先 Ask，再 Plan，最后 Craft</p>
+        </div>
+        <div class="grid-3">
+          <article class="card fill"><span class="num">ASK</span><h3>先了解</h3><p>先看问题在哪里，不急着改。</p></article>
+          <article class="card fill"><span class="num">PLAN</span><h3>先想方案</h3><p>复杂事情先拆步骤。</p></article>
+          <article class="card bluefill"><span class="num">CRAFT</span><h3>开始执行</h3><p>信任任务后让它产出结果。</p></article>
+        </div>
+      </div>
+      <figure class="image-frame formula-corner-img">
+        <img src="images/l2-08-small-steps.png" alt="小步快跑，一次搞定一件事">
+      </figure>
+      <div class="note">不确定时先 Ask；方向明确后，再让 Craft 开始干活。</div>
+    </div>
+  </section>
+
+<section class="slide section lesson-2">
+    <div class="content">
+      <div class="chrome"><span>ACT 02 · LIVE DEMO</span><span class="page" style="color:#fff">34 / 39</span></div>
+      <div>
+        <div class="eyebrow">TWO TASKS</div>
+        <h2>现在开始第一次 AI 工作任务</h2>
+        <p class="lead" style="margin-top:3vh">先用 Ask 分析一份周报，再用 Craft 生成一份工作总结。</p>
+      </div>
+      <div class="tag-row" style="color:#fff"><span class="tag">分析周报</span><span class="arrow"></span><span class="tag">生成总结</span><span class="arrow"></span><span class="tag">查看结果</span></div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">DEMO ASK</span><span class="rail-num">35</span>
+    <div class="content">
+      <div class="chrome"><span>PRACTICE 01 · ASK ANALYSIS</span><span class="page">35 / 39</span></div>
+      <div>
+        <div class="eyebrow">FIRST AI TASK</div>
+        <h2>实操 1：Ask 分析一份周报</h2>
+      </div>
+      <div class="shot-grid">
+        <article class="shot-card"><div class="media-label"><span>STEP 01</span><span>ASK</span></div><img src="images/l2-03-ask-mode.png" alt="切换 Ask 模式"><div class="shot-note">切换 Ask：只分析，不直接修改。</div></article>
+        <article class="shot-card"><div class="media-label"><span>STEP 02</span><span>UPLOAD</span></div><img src="images/l2-14-upload-weekly-report.png" alt="上传周报并输入任务"><div class="shot-note">上传周报，把任务说清楚。</div></article>
+        <article class="shot-card"><div class="media-label"><span>STEP 03</span><span>RUN</span></div><img src="images/l2-14-analysis-result.png" alt="Ask 分析结果与优化建议"><div class="shot-note">等待分析结果，先看建议。</div></article>
+      </div>
+      <pre class="code">帮我分析这份周报的问题和优化建议。
+请从内容完整性、表达方式、工作成果三个方面分析。</pre>
+      <div class="note">这里不是让 AI 替你改文件，而是先帮你看出问题。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">DEMO CRAFT</span><span class="rail-num">36</span>
+    <div class="content">
+      <div class="chrome"><span>PRACTICE 02 · CRAFT DOCUMENT</span><span class="page">36 / 39</span></div>
+      <div class="split-title">
+        <div>
+          <div class="eyebrow">SECOND AI TASK</div>
+          <h2>实操 2：Craft 生成新的周报模板并重写这份周报</h2>
+          <pre class="code" style="margin-top:3vh">workbuddy 会怎么做？
+           1、 自动询问意图。
+           2、 自动切换模式。
+           3、 给出你想要的结果
+          </pre>
+        </div>
+        <div class="result-stack">
+          <figure class="media-panel zoom-panel">
+            <div class="media-label"><span>CRAFT MODE</span><span>执行</span></div>
+            <img src="images/l2-15-craft-plan-ready.png" alt="Craft 已生成周报改写方案">
+          </figure>
+          <figure class="media-panel zoom-panel">
+            <div class="media-label"><span>INPUT</span><span>需求 + 附件</span></div>
+            <img src="images/l2-15-craft-report-result.png" alt="生成后的周报文档预览">
+          </figure>
+        </div>
+      </div>
+      <div class="note">刚才 Ask 是帮助理解；现在 Craft 是直接完成。</div>
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">RESULT</span><span class="rail-num">37</span>
+    <div class="content">
+      <div class="chrome"><span>OUTPUT · REVIEW THE RESULT</span><span class="page">37 / 39</span></div>
+      <div>
+        <div class="eyebrow">WHAT COUNTS AS DONE</div>
+        <h2>看到产物，才算完成任务</h2>
+      </div>
+      <div class="result-layout">
+        <figure class="media-panel">
+          <div class="media-label"><span>GENERATED DOC</span><span>Word 文档</span></div>
+          <img src="images/l2-11-doc-result.png" alt="生成文档效果示意">
+        </figure>
+        <figure class="media-panel">
+          <div class="media-label"><span>PREVIEW</span><span>产物预览</span></div>
+          <img src="images/l2-12-preview-result.png" alt="产物预览示例">
+        </figure>
+      </div>
+      <div class="mode-table result-summary">
+        <div class="m">Ask</div><div>帮你发现问题。</div><div>结果通常是分析建议。</div>
+        <div class="m">Plan</div><div>帮你设计方案。</div><div>结果通常是步骤、计划或任务拆解。</div>
+        <div class="m">Craft</div><div>帮你完成交付。</div><div>结果通常是文件、表格或报告。</div>
+      </div>
+     
+    </div>
+  </section>
+
+<section class="slide lesson-2">
+    <span class="rail-mark">RECAP</span><span class="rail-num">38</span>
+    <div class="content">
+      <div class="chrome"><span>LESSON ROUTE · WHAT YOU LEARNED</span><span class="page">38 / 39</span></div>
+      <div>
+        <div class="eyebrow">TODAY'S ROUTE</div>
+        <h2>今天你学会了什么？</h2>
+      </div>
+      <div class="timeline" style="grid-template-columns:repeat(5,1fr)">
+        <div class="node up"><div class="n">01</div><div class="t">认识任务栏</div><div class="d">知道从哪里开始</div></div>
+        <div class="node down"><div class="n">02</div><div class="t">描述任务</div><div class="d">目标说清楚</div></div>
+        <div class="node up active"><div class="n">03</div><div class="t">理解模式</div><div class="d">Ask / Plan / Craft（默认）</div></div>
+        <div class="node down"><div class="n">04</div><div class="t">分析文件</div><div class="d">Ask 看问题</div></div>
+        <div class="node up"><div class="n">05</div><div class="t">生成结果</div><div class="d">Craft 出产物</div></div>
+      </div>
+      <div class="grid-3">
+        <article class="card fill"><span class="num">ASK</span><h3>分析一个文件</h3><p>只读安全，先发现问题。</p></article>
+        <article class="card fill"><span class="num">PLAN</span><h3>规划一个方案</h3><p>复杂任务先拆步骤。</p></article>
+        <article class="card bluefill"><span class="num">CRAFT</span><h3>生成一个文件</h3><p>让 AI 真正交付结果。</p></article>
+      </div>
+      <div class="note">从这节课开始，我们应该敢于把一个简单工作任务交给 WorkBuddy。</div>
+    </div>
+  </section>
+
+<section class="slide cover final-slide lesson-2">
+    <div class="badge">03</div>
+    <div class="content">
+      <div class="chrome"><span>HOMEWORK · BEFORE NEXT LESSON</span><span class="page">39 / 39</span></div>
+      <div>
+        <div class="eyebrow">AFTER CLASS</div>
+        <h1>课后作业：用三种模式各完成一次练习</h1>
+        <p class="lead" style="margin-top:2.2vh">真正体验 Ask / Plan / Craft 的区别，并提交三张截图。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card fill"><span class="num">截图 1</span><h3>Ask 任务</h3><p>上传一个文件，让 WorkBuddy 分析问题。</p></article>
+        <article class="card fill"><span class="num">截图 2</span><h3>Plan 任务</h3><p>让 WorkBuddy 规划一个简单工作方案。</p></article>
+        <article class="card bluefill"><span class="num">截图 3</span><h3>Craft 结果</h3><p>让 WorkBuddy 生成一个实际文件。</p></article>
+      </div>
+      <div class="mode-table">
+        <div class="m">Ask</div><div>分析一个文件</div><div>提交分析截图</div>
+        <div class="m">Plan</div><div>规划一个方案</div><div>提交计划截图</div>
+        <div class="m">Craft</div><div>生成一个文件</div><div>提交结果截图</div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="nav"></div>
+<div id="hint">← → 翻页 · ESC 首页</div>
+<div id="toc-panel" role="menu" aria-label="页面目录"></div>
+<script>
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  const nav = document.getElementById('nav');
+  const tocPanel = document.getElementById('toc-panel');
+  const pageToggles = [...document.querySelectorAll('.chrome .page')];
+  let idx = Math.max(0, Math.min(slides.length - 1, (Number(new URLSearchParams(location.search).get('slide')) || 1) - 1));
+  deck.style.width = `${slides.length * 100}vw`;
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Page ${i + 1}`);
+    b.addEventListener('click', () => go(i));
+    nav.appendChild(b);
+  });
+  const tocButtons = slides.map((slide, i) => {
+    const b = document.createElement('button');
+    const no = document.createElement('span');
+    const name = document.createElement('span');
+    const title = slide.querySelector('h1,h2')?.textContent?.trim() || `第 ${i + 1} 页`;
+    b.type = 'button';
+    b.className = 'toc-item';
+    b.setAttribute('role', 'menuitem');
+    no.className = 'toc-no';
+    no.textContent = String(i + 1).padStart(2, '0');
+    name.className = 'toc-name';
+    name.textContent = title;
+    b.append(no, name);
+    b.addEventListener('click', () => {
+      go(i);
+      tocPanel.classList.remove('open');
+      pageToggles.forEach(p => p.classList.remove('active'));
+    });
+    tocPanel.appendChild(b);
+    return b;
+  });
+  pageToggles.forEach(page => {
+    page.setAttribute('role', 'button');
+    page.setAttribute('tabindex', '0');
+    page.setAttribute('title', '打开目录');
+    page.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !tocPanel.classList.contains('open');
+      tocPanel.classList.toggle('open', open);
+      pageToggles.forEach(p => p.classList.toggle('active', open && p === page));
+    });
+    page.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        e.stopPropagation();
+        page.click();
+      }
+    });
+  });
+  tocPanel.addEventListener('click', e => e.stopPropagation());
+  tocPanel.addEventListener('wheel', e => e.stopPropagation(), {passive:true});
+  addEventListener('click', e => {
+    if(!tocPanel.contains(e.target) && !e.target.classList.contains('page')){
+      tocPanel.classList.remove('open');
+      pageToggles.forEach(p => p.classList.remove('active'));
+    }
+  });
+  function go(n){
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    deck.style.transform = `translateX(${-idx * 100}vw)`;
+    nav.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active', i === idx));
+    tocButtons.forEach((b,i)=>b.classList.toggle('active', i === idx));
+    pageToggles.forEach(p => p.classList.remove('active'));
+    const url = new URL(location.href);
+    url.searchParams.set('slide', String(idx + 1));
+    history.replaceState(null, '', url);
+  }
+  addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') go(idx + 1);
+    if(e.key === 'ArrowLeft' || e.key === 'PageUp') go(idx - 1);
+    if(e.key === 'Home' || e.key === 'Escape') go(0);
+    if(e.key === 'End') go(slides.length - 1);
+  });
+  let wheel = 0, timer;
+  addEventListener('wheel', e => {
+    if(tocPanel.classList.contains('open')){
+      wheel = 0;
+      return;
+    }
+    wheel += e.deltaY + e.deltaX;
+    if(Math.abs(wheel) > 60){ go(idx + (wheel > 0 ? 1 : -1)); wheel = 0; }
+    clearTimeout(timer);
+    timer = setTimeout(()=>wheel = 0, 160);
+  }, {passive:true});
+  go(idx);
+</script>
+</body>
+</html>
